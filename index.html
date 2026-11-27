@@ -240,6 +240,13 @@
       -webkit-touch-callout: none !important;
     }
 
+    /* Buramkan layar ujian otomatis saat siswa terdeteksi pindah tab / keluar fullscreen */
+    .blurred-exam {
+      filter: blur(12px) !important;
+      pointer-events: none !important;
+      user-select: none !important;
+    }
+
     @media print {
       body > :not(#print-area) {
         display: none !important;
@@ -434,6 +441,14 @@
               <input type="text" id="login-pass-soal" placeholder="Masukkan token dari pengawas..." autocomplete="off" class="luxury-input w-full px-4 py-3 rounded-2xl text-sm uppercase tracking-[0.2em] font-mono font-extrabold text-[#104032] placeholder:tracking-normal placeholder:font-sans placeholder:font-medium placeholder:text-[#86A096]" required>
             </div>
 
+            <!-- Ceklis Persetujuan Tata Tertib CBT (Wajib Dicentang Siswa) -->
+            <label for="login-ceklis-jujur" class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/80 border border-[#CFE2DA] cursor-pointer hover:bg-white transition select-none">
+              <input type="checkbox" id="login-ceklis-jujur" class="mt-0.5 w-4 h-4 accent-[#188662] rounded shrink-0 cursor-pointer" required>
+              <span class="text-xs text-[#2B5346] leading-relaxed font-medium">
+                Saya siap mengerjakan ujian secara jujur, tidak berpindah tab/aplikasi lain, dan memahami bahwa setiap pelanggaran tercatat otomatis ke pengawas.
+              </span>
+            </label>
+
             <div id="login-error-msg" class="hidden text-xs text-rose-700 bg-rose-50/95 border border-rose-200 px-4 py-3 rounded-2xl font-semibold"></div>
 
             <!-- Signature Pill CTA -->
@@ -480,6 +495,10 @@
             <span id="sync-pill" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E2F5EC] text-[#146C4E] border border-[#BDE4D3]">
               <span id="sync-pill-dot" class="w-2 h-2 rounded-full bg-[#1C8E69]"></span>
               <span id="sync-pill-text">Tersimpan</span>
+            </span>
+
+            <span id="exam-violation-pill" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#E2F5EC] text-[#146C4E] border border-[#BDE4D3]" title="Jumlah pelanggaran pindah tab / keluar layar penuh">
+              <span id="exam-violation-text">Pelanggaran: 0/5</span>
             </span>
 
             <div id="timer-box" class="flex items-center gap-2 glass-warm-banner text-[#6A4519] px-4 py-1.5 rounded-full font-mono font-extrabold text-sm sm:text-base shadow-sm">
@@ -847,13 +866,13 @@
         <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
       </div>
       <div>
-        <h3 class="text-xl font-black text-rose-600 uppercase tracking-wide">Peringatan Berpindah Tab!</h3>
-        <p class="text-sm text-[#314E44] mt-2">Anda terdeteksi meninggalkan halaman ujian. Seluruh aktivitas ini dicatat oleh pengawas.</p>
+        <h3 class="text-xl font-black text-rose-600 uppercase tracking-wide">Peringatan Keamanan CBT!</h3>
+        <p id="modal-pelanggaran-alasan" class="text-sm text-[#314E44] mt-2">Anda terdeteksi meninggalkan halaman ujian atau keluar dari mode layar penuh. Seluruh aktivitas ini dicatat otomatis oleh pengawas.</p>
       </div>
       <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-xs text-rose-800 font-semibold">
         Pelanggaran Ke: <span id="modal-pelanggaran-count" class="text-rose-900 text-base font-bold">1</span> dari Maksimal <span id="modal-pelanggaran-maks">5</span> Kali
       </div>
-      <button onclick="matikanAlarmDanLanjut()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-full shadow-md transition">Saya Mengerti dan Kembali Mengerjakan</button>
+      <button onclick="matikanAlarmDanLanjut()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-full shadow-md transition">Kembali ke Layar Penuh & Lanjutkan</button>
     </div>
   </div>
 
@@ -888,9 +907,10 @@
       tokenUjian: 'PAI7GANJIL',     // Ganti token masuk siswa di sini (huruf kapital, tanpa spasi)
       passwordGuru: 'guru123',      // Ganti password untuk masuk ke tab Guru (Pengawas)
       durasiMenit: 75,              // Durasi ujian (menit)
-      maksPelanggaran: 5,           // Batas pindah tab sebelum ujian otomatis dikumpulkan
+      maksPelanggaran: 5,           // Batas pindah tab / keluar fullscreen sebelum ujian otomatis dikumpulkan
+      wajibFullscreen: true,        // Wajib mode layar penuh saat ujian agar bilah tab browser tersembunyi
       intervalPantauanDetik: 25,    // Jeda kirim update ke tab "Pantauan Live" Google Sheets (detik)
-      googleScriptUrl: 'https://script.google.com/macros/s/AKfycbyZ-ylAoIk5JvRbmQwAk-nQBz8-E6flNy-goFxZ5I_uYSuEnDE3Y9oQi-3bRBxkT_1D/exec'           // Tempel URL Aplikasi Web Google Apps Script (/exec) di sini
+      googleScriptUrl: ''           // Tempel URL Aplikasi Web Google Apps Script (/exec) di sini
     };
 
     const NAMA_TRYOUT = KONFIGURASI_UJIAN.namaTryout;
@@ -1591,6 +1611,8 @@
     let waktuSelesaiAbsolut = 0;
     let jumlahPelanggaran = 0;
     const MAKS_PELANGGARAN = Number(KONFIGURASI_UJIAN.maksPelanggaran) || 5;
+    let lastViolationTs = 0;
+    let isEnteringFullscreen = false;
     let isOfflineSimulation = false;
     let audioCtx = null;
     let alarmOscillator = null;
@@ -2017,6 +2039,7 @@
       const kelas = document.getElementById('login-kelas').value.trim();
       const namaSiswa = document.getElementById('login-siswa-nama').value.trim();
       const passSoal = document.getElementById('login-pass-soal').value.trim().toUpperCase();
+      const ceklisJujur = document.getElementById('login-ceklis-jujur');
       const errBox = document.getElementById('login-error-msg');
       const btnSub = document.getElementById('btn-login-submit');
 
@@ -2041,6 +2064,11 @@
         errBox.classList.remove('hidden');
         return;
       }
+      if (ceklisJujur && !ceklisJujur.checked) {
+        errBox.innerText = 'Silakan centang kotak pernyataan jujur di bawah kolom Token terlebih dahulu.';
+        errBox.classList.remove('hidden');
+        return;
+      }
 
       // Validasi token soal langsung di sisi klien sesuai KONFIGURASI_UJIAN
       const expectedToken = String(KONFIGURASI_UJIAN.tokenUjian || '').trim().toUpperCase();
@@ -2048,6 +2076,11 @@
         errBox.innerText = 'Token soal salah. Silakan periksa kembali token dari pengawas (tanpa spasi).';
         errBox.classList.remove('hidden');
         return;
+      }
+
+      // Aktifkan mode Layar Penuh segera saat klik tombol Mulai (wajib di dalam user-gesture)
+      if (KONFIGURASI_UJIAN.wajibFullscreen) {
+        enterFullscreenMode();
       }
 
       btnSub.disabled = true;
@@ -2125,7 +2158,13 @@
 
       document.getElementById('siswa-login-screen').classList.add('hidden');
       document.getElementById('siswa-exam-screen').classList.remove('hidden');
+      document.getElementById('siswa-exam-screen').classList.remove('blurred-exam');
 
+      // Kunci tombol Back browser selama sesi ujian berlangsung
+      try { history.pushState({ cbtExamActive: true }, '', location.href); } catch (err) {}
+
+      lastViolationTs = Date.now();
+      updateViolationBadge();
       renderGridNomor();
       bukaNomorSoal(currentNomor);
       mulaiTimer(waktuSelesaiAbsolut > Date.now() ? waktuSelesaiAbsolut : null);
@@ -2422,6 +2461,10 @@
       tutupModalSubmit();
       if (timerInterval) clearInterval(timerInterval);
       if (autoSyncTimer) clearInterval(autoSyncTimer);
+      stopBuzzerAlarm();
+      document.getElementById('modal-peringatan-curang').classList.add('hidden');
+      document.getElementById('siswa-exam-screen').classList.remove('blurred-exam');
+      exitFullscreenSafe();
 
       const bank = getBankSoal();
       const domains = getDynamicDomains();
@@ -2642,6 +2685,8 @@
 
     function logoutSiswa() {
       if (autoSyncTimer) clearInterval(autoSyncTimer);
+      stopBuzzerAlarm();
+      exitFullscreenSafe();
       currentSiswa = null;
       const retryBtn = document.getElementById('btn-retry-submit');
       if (retryBtn) retryBtn.classList.add('hidden');
@@ -2651,42 +2696,137 @@
       initDatabase();
     }
 
-    // Anti-Curang
-    document.addEventListener('visibilitychange', () => {
-      if (!currentSiswa || document.getElementById('siswa-exam-screen').classList.contains('hidden')) return;
-      if (document.hidden) {
-        jumlahPelanggaran++;
-        saveLocalExamState();
-        kirimStatusLiveKeSheets(jumlahPelanggaran >= MAKS_PELANGGARAN ? '🔴 TERKUNCI / AUTO-SUBMIT' : '🟡 Peringatan Pindah Tab');
+    // =========================================================================
+    // SISTEM KEAMANAN CBT (WAJIB FULLSCREEN, ANTI PINDAH TAB & ANTI BUKA APP)
+    // =========================================================================
+    function isExamCurrentlyActive() {
+      const screen = document.getElementById('siswa-exam-screen');
+      return !!(currentSiswa && !isSubmittingFinal && screen && !screen.classList.contains('hidden'));
+    }
+
+    function enterFullscreenMode() {
+      try {
+        const el = document.documentElement;
+        const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+        if (req && !document.fullscreenElement && !document.webkitFullscreenElement) {
+          isEnteringFullscreen = true;
+          const p = req.call(el);
+          if (p && typeof p.then === 'function') {
+            p.finally(() => { setTimeout(() => { isEnteringFullscreen = false; }, 1200); });
+          } else {
+            setTimeout(() => { isEnteringFullscreen = false; }, 1200);
+          }
+        }
+      } catch (e) {
+        isEnteringFullscreen = false;
+      }
+    }
+
+    function exitFullscreenSafe() {
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        } else if (document.webkitFullscreenElement && document.webkitExitFullscreen) {
+          document.webkitExitFullscreen();
+        }
+      } catch (e) {}
+    }
+
+    function updateViolationBadge() {
+      const pill = document.getElementById('exam-violation-pill');
+      const txt = document.getElementById('exam-violation-text');
+      if (!pill || !txt) return;
+      txt.innerText = `Pelanggaran: ${jumlahPelanggaran}/${MAKS_PELANGGARAN}`;
+      if (jumlahPelanggaran === 0) {
+        pill.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#E2F5EC] text-[#146C4E] border border-[#BDE4D3]';
+      } else if (jumlahPelanggaran < MAKS_PELANGGARAN) {
+        pill.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300';
+      } else {
+        pill.className = 'flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-300 animate-pulse';
+      }
+    }
+
+    function catatPelanggaranCBT(alasan) {
+      if (!isExamCurrentlyActive()) return;
+      const now = Date.now();
+      // Cooldown 2,5 detik agar 1 aksi pindah tab tidak terhitung dobel oleh blur + visibilitychange + fullscreenchange
+      if (now - lastViolationTs < 2500) return;
+      lastViolationTs = now;
+
+      jumlahPelanggaran++;
+      updateViolationBadge();
+      saveLocalExamState();
+
+      const examScreen = document.getElementById('siswa-exam-screen');
+      if (examScreen) examScreen.classList.add('blurred-exam');
+
+      const isLockedOut = jumlahPelanggaran >= MAKS_PELANGGARAN;
+      kirimStatusLiveKeSheets(isLockedOut ? '🔴 TERKUNCI / AUTO-SUBMIT' : `🟡 Pelanggaran (${alasan})`);
+
+      if (isLockedOut) {
+        stopBuzzerAlarm();
+        document.getElementById('modal-peringatan-curang').classList.add('hidden');
+        showNotifikasi('Ujian Dikunci Otomatis', `Anda telah mencapai batas maksimal ${MAKS_PELANGGARAN} kali pelanggaran (${alasan}). Ujian otomatis dikumpulkan.`);
+        prosesSubmitFinal();
       } else {
         playBuzzerAlarm();
+        const alasanEl = document.getElementById('modal-pelanggaran-alasan');
+        if (alasanEl) {
+          alasanEl.innerText = `Sistem mendeteksi: ${alasan}. Anda dilarang berpindah tab, membuka aplikasi lain, atau keluar dari layar penuh selama ujian berlangsung.`;
+        }
         document.getElementById('modal-pelanggaran-count').innerText = jumlahPelanggaran;
         document.getElementById('modal-peringatan-curang').classList.remove('hidden');
-        if (jumlahPelanggaran >= MAKS_PELANGGARAN) {
-          stopBuzzerAlarm();
-          document.getElementById('modal-peringatan-curang').classList.add('hidden');
-          showNotifikasi('Ujian Dikunci', 'Melebihi batas toleransi tab switch.');
-          prosesSubmitFinal();
-        }
+      }
+    }
+
+    // 1. Deteksi berpindah tab atau meminimalkan browser
+    document.addEventListener('visibilitychange', () => {
+      if (!isExamCurrentlyActive()) return;
+      if (document.hidden) {
+        catatPelanggaranCBT('Berpindah tab atau membuka aplikasi lain');
+      }
+    });
+
+    // 2. Deteksi jendela browser kehilangan fokus (Alt+Tab, split-screen, klik aplikasi lain)
+    window.addEventListener('blur', () => {
+      if (!isExamCurrentlyActive() || isEnteringFullscreen) return;
+      catatPelanggaranCBT('Meninggalkan jendela ujian / membuka aplikasi lain');
+    });
+
+    // 3. Deteksi keluar dari mode Layar Penuh (tekan ESC / geser keluar fullscreen)
+    function handleFullscreenExit() {
+      if (!isExamCurrentlyActive() || !KONFIGURASI_UJIAN.wajibFullscreen || isEnteringFullscreen) return;
+      const inFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
+      if (!inFs) {
+        catatPelanggaranCBT('Keluar dari mode Layar Penuh (Fullscreen)');
+      }
+    }
+    document.addEventListener('fullscreenchange', handleFullscreenExit);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenExit);
+
+    // 4. Blokir tombol Back browser selama ujian berlangsung
+    window.addEventListener('popstate', () => {
+      if (isExamCurrentlyActive()) {
+        try { history.pushState({ cbtExamActive: true }, '', location.href); } catch (e) {}
+      }
+    });
+
+    // 5. Peringatan jika siswa mencoba menutup tab atau me-refresh halaman saat ujian berlangsung
+    window.addEventListener('beforeunload', (e) => {
+      if (isExamCurrentlyActive()) {
+        e.preventDefault();
+        e.returnValue = '';
       }
     });
 
     function matikanAlarmDanLanjut() {
       stopBuzzerAlarm();
       document.getElementById('modal-peringatan-curang').classList.add('hidden');
-    }
-
-    // Dashboard Pengawas
-    async function handleLoginGuru() {
-      const p = document.getElementById('guru-pass-input').value;
-      const resp = await callServer('loginGuru', { passGuru: p });
-      if (resp && resp.ok) {
-        isGuruLoggedIn = true;
-        document.getElementById('guru-auth-box').classList.add('hidden');
-        document.getElementById('guru-content-box').classList.remove('hidden');
-        await refreshDataGuru();
-      } else {
-        showNotifikasi('Gagal Masuk', 'Password pengawas salah. Periksa kembali pengaturan passwordGuru pada KONFIGURASI_UJIAN.');
+      const examScreen = document.getElementById('siswa-exam-screen');
+      if (examScreen) examScreen.classList.remove('blurred-exam');
+      if (KONFIGURASI_UJIAN.wajibFullscreen && isExamCurrentlyActive()) {
+        lastViolationTs = Date.now();
+        enterFullscreenMode();
       }
     }
 
