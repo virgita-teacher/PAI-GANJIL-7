@@ -1,0 +1,3201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBT Sumatif Semester Ganjil SMPIT Al Madinah</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans (Tipografi Modern & Lembut) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS & Chart.js CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <style>
+    :root {
+      --color-primary: #188662;
+      --color-primary-dark: #104032;
+      --color-accent: #24A178;
+      --color-answered: #1E946D;
+      --color-doubtful: #F3C44E;
+      --color-unanswered: rgba(255, 255, 255, 0.88);
+      --color-warning: #E05252;
+      --color-bg: #F5F3EE;
+      --exam-font-size: 16px;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #143A2E;
+      background-color: #F4F5F0;
+      background-image:
+        radial-gradient(at 4% 6%, rgba(164, 217, 198, 0.75) 0px, transparent 48%),
+        radial-gradient(at 94% 12%, rgba(250, 219, 193, 0.72) 0px, transparent 50%),
+        radial-gradient(at 88% 88%, rgba(249, 224, 199, 0.68) 0px, transparent 52%),
+        radial-gradient(at 10% 90%, rgba(186, 228, 213, 0.62) 0px, transparent 50%),
+        linear-gradient(135deg, #DDF0E8 0%, #F7F5EE 50%, #FBECE0 100%);
+      background-attachment: fixed;
+    }
+
+    /* Efek Luxury Glassmorphism (Referensi Mint & Warm Cream Frosted Glass) */
+    .glass-header {
+      background: rgba(255, 253, 249, 0.74);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 30px -14px rgba(16, 64, 50, 0.12);
+    }
+
+    .glass-panel {
+      background: rgba(255, 253, 249, 0.76);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 24px 54px -22px rgba(16, 64, 50, 0.14),
+        0 4px 16px -4px rgba(16, 64, 50, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 30px -16px rgba(16, 64, 50, 0.12);
+    }
+
+    .glass-mint-hero {
+      background: linear-gradient(155deg, rgba(188, 229, 214, 0.85) 0%, rgba(226, 244, 236, 0.72) 55%, rgba(252, 238, 222, 0.75) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .glass-warm-banner {
+      background: linear-gradient(135deg, rgba(253, 239, 221, 0.9) 0%, rgba(255, 248, 239, 0.85) 100%);
+      border: 1px solid rgba(246, 222, 190, 0.8);
+    }
+
+    .glass-mint-pill {
+      background: linear-gradient(135deg, rgba(220, 243, 233, 0.92) 0%, rgba(238, 249, 244, 0.86) 100%);
+      border: 1px solid rgba(182, 224, 206, 0.85);
+    }
+
+    .btn-luxury-emerald {
+      background: linear-gradient(135deg, #25A47A 0%, #17825F 100%);
+      color: #FFFFFF;
+      box-shadow: 0 14px 26px -10px rgba(23, 130, 95, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: all 0.22s ease;
+    }
+
+    .btn-luxury-emerald:hover {
+      background: linear-gradient(135deg, #20966F 0%, #137051 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 18px 30px -10px rgba(23, 130, 95, 0.56);
+    }
+
+    .btn-luxury-emerald:active {
+      transform: scale(0.985);
+    }
+
+    .luxury-input {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid rgba(203, 222, 214, 0.9);
+      color: #143A2E;
+      box-shadow: inset 0 2px 5px rgba(16, 64, 50, 0.03);
+      transition: all 0.2s ease;
+    }
+
+    .luxury-input:focus {
+      background: #FFFFFF;
+      border-color: #1E946D;
+      box-shadow: 0 0 0 4px rgba(30, 148, 109, 0.14);
+      outline: none;
+    }
+
+    .exam-text {
+      font-size: var(--exam-font-size);
+      line-height: 1.75;
+    }
+
+    /* Tipografi Teks Arab (RTL) agar ayat Al-Qur'an dan lafaz terbaca jelas */
+    .arabic-text {
+      font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', 'Times New Roman', serif;
+      direction: rtl;
+      text-align: right;
+      font-size: 1.65em;
+      line-height: 2.2;
+    }
+
+    .arabic-inline {
+      font-family: 'Traditional Arabic', 'Amiri', 'Scheherazade New', 'Times New Roman', serif;
+      direction: rtl;
+      unicode-bidi: embed;
+      font-size: 1.35em;
+    }
+
+    .num-box {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 14px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.18s ease-in-out;
+      border: 1.5px solid rgba(196, 218, 209, 0.9);
+      background-color: var(--color-unanswered);
+      color: #2B5246;
+      position: relative;
+      box-shadow: 0 4px 10px -4px rgba(16, 64, 50, 0.08);
+    }
+
+    .num-box:hover {
+      border-color: #1E946D;
+      transform: translateY(-1px);
+    }
+
+    .num-box.answered {
+      background: linear-gradient(135deg, #24A178 0%, #17825F 100%) !important;
+      color: #FFFFFF !important;
+      border-color: #157656 !important;
+      box-shadow: 0 6px 14px -5px rgba(23, 130, 95, 0.45);
+    }
+
+    .num-box.doubtful {
+      background: linear-gradient(135deg, #FBD976 0%, #F1BC3C 100%) !important;
+      color: #3B2905 !important;
+      border-color: #DDA422 !important;
+      box-shadow: 0 6px 14px -5px rgba(217, 155, 22, 0.35);
+    }
+
+    .num-box.active {
+      border: 2.5px solid #104032 !important;
+      box-shadow: 0 0 0 3px rgba(30, 148, 109, 0.25);
+      transform: scale(1.06);
+      z-index: 10;
+    }
+
+    .option-label {
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid rgba(215, 230, 223, 0.95);
+      border-radius: 20px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px -8px rgba(16, 64, 50, 0.08);
+    }
+
+    .option-label:hover {
+      background: #FFFFFF;
+      border-color: #8FCDB6;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -12px rgba(16, 64, 50, 0.14);
+    }
+
+    .option-label.selected {
+      border-color: #1C8E69;
+      background: linear-gradient(135deg, rgba(226, 245, 237, 0.92) 0%, rgba(244, 251, 248, 0.95) 100%);
+      box-shadow: 0 10px 24px -12px rgba(24, 134, 98, 0.3);
+    }
+
+    .modal-backdrop {
+      background-color: rgba(16, 46, 37, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .matrix-table {
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(201, 221, 213, 0.9);
+    }
+
+    .matrix-table th, .matrix-table td {
+      border-bottom: 1px solid rgba(213, 229, 222, 0.85);
+      border-right: 1px solid rgba(213, 229, 222, 0.65);
+      padding: 12px 15px;
+    }
+
+    .matrix-table th:last-child, .matrix-table td:last-child {
+      border-right: none;
+    }
+
+    .matrix-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Proteksi Anti Copy-Paste Area Soal Ujian */
+    .no-copy-zone {
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      -ms-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+    }
+
+    @media print {
+      body > :not(#print-area) {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+      }
+      body {
+        background: white !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col relative overflow-x-hidden">
+
+  <!-- Dekorasi Ambient Organic Blur (Menonjolkan Efek Frosted Glass) -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#8AD1B7]/35 blur-3xl"></div>
+    <div class="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-[#FAD2AE]/40 blur-3xl"></div>
+    <div class="absolute -bottom-24 left-1/4 w-96 h-96 rounded-full bg-[#B7E3D2]/35 blur-3xl"></div>
+  </div>
+
+  <!-- Definisi Vektor Logo Resmi SMPIT Al Madinah Tanjungpinang (Revisi 1) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <linearGradient id="smpitQuillGrad" x1="65%" y1="0%" x2="35%" y2="100%">
+        <stop offset="0%" stop-color="#6DD0FA"/>
+        <stop offset="55%" stop-color="#29ABE2"/>
+        <stop offset="100%" stop-color="#0088CC"/>
+      </linearGradient>
+      <clipPath id="smpitGlobeClip">
+        <circle cx="232" cy="158" r="46"/>
+      </clipPath>
+    </defs>
+    <symbol id="logo-smpit-al-madinah" viewBox="0 0 460 306">
+      <!-- Kubah Hijau (Kiri Tebal & Kanan Ramping Simetris) -->
+      <path d="M 230 8 C 246 30, 302 52, 334 82 C 366 112, 368 148, 349 178 C 359 148, 356 115, 326 88 C 294 60, 246 40, 230 26 C 214 42, 184 62, 162 86 C 134 116, 132 156, 148 188 L 112 178 C 92 146, 94 106, 128 76 C 164 46, 214 28, 230 8 Z" fill="#009944"/>
+
+      <!-- Bola Dunia & Kepulauan Nusantara -->
+      <circle cx="232" cy="158" r="47.5" fill="#FFFFFF" stroke="#F8D216" stroke-width="3.5"/>
+      <circle cx="232" cy="158" r="46" fill="#FFFFFF" stroke="#0095DA" stroke-width="2.6"/>
+
+      <g clip-path="url(#smpitGlobeClip)">
+        <!-- Semenanjung (Oranye) -->
+        <path d="M 190 124 C 200 115, 212 117, 215 128 C 217 136, 212 143, 206 146 C 200 148, 198 154, 204 162 C 196 158, 190 148, 189 138 Z" fill="#F39200"/>
+        <!-- Sumatra -->
+        <path d="M 188 147 L 195 154 L 202 167 L 209 180 L 210 190 L 203 189 L 195 175 L 188 161 Z" fill="#009944" stroke="#E8CE20" stroke-width="0.9"/>
+        <!-- Jawa & Nusa Tenggara -->
+        <path d="M 211 190 L 223 192 L 236 195 L 234 199 L 220 198 L 210 194 Z" fill="#009944" stroke="#E8CE20" stroke-width="0.9"/>
+        <!-- Kalimantan -->
+        <path d="M 215 158 C 221 154, 231 151, 235 157 C 238 163, 237 173, 232 179 C 226 183, 217 181, 213 174 C 210 168, 211 162, 215 158 Z" fill="#009944" stroke="#E8CE20" stroke-width="0.9"/>
+        <!-- Sulawesi -->
+        <path d="M 240 160 L 250 160 L 248 165 L 243 165 L 247 172 L 243 176 L 240 172 L 239 181 L 236 179 L 237 166 Z" fill="#009944" stroke="#E8CE20" stroke-width="0.9"/>
+        <!-- Papua -->
+        <path d="M 255 168 L 267 172 L 276 178 L 273 189 L 264 186 L 259 178 L 254 174 Z" fill="#009944" stroke="#E8CE20" stroke-width="0.9"/>
+      </g>
+
+      <!-- Celah Putih Atas Lingkaran Bola Dunia untuk Pena Bulu -->
+      <path d="M 212 108 L 252 108 L 248 124 L 216 124 Z" fill="#FFFFFF"/>
+
+      <!-- Pena Bulu Biru -->
+      <path d="M 225 130 C 219 116, 213 103, 205 94 C 215 98, 222 104, 226 112 Z" fill="url(#smpitQuillGrad)"/>
+      <path d="M 228 150 C 225 122, 225 94, 238 76 C 246 65, 256 59, 267 55 C 259 68, 252 84, 249 102 L 241 106 L 248 109 C 245 120, 241 131, 236 140 L 231 141 L 235 144 C 232 148, 230 150, 228 150 Z" fill="url(#smpitQuillGrad)"/>
+      <!-- Tulang Tengah Putih Pena Bulu -->
+      <path d="M 228 148 C 226 122, 230 98, 243 78 C 233 99, 231 122, 230 148 Z" fill="#FFFFFF" opacity="0.9"/>
+      <path d="M 225 127 C 222 115, 217 104, 211 97 C 219 103, 224 114, 227 126 Z" fill="#FFFFFF" opacity="0.8"/>
+
+      <!-- Lembaran Buku Terbuka Atas (Oranye) -->
+      <path d="M 72 178 C 130 184, 184 206, 230 248 L 230 256 C 180 220, 128 206, 78 212 Z" fill="#ED8216"/>
+      <path d="M 388 178 C 330 184, 276 206, 230 248 L 230 256 C 280 220, 332 206, 382 212 Z" fill="#ED8216"/>
+
+      <!-- Lembaran Buku Terbuka Bawah (Oranye) -->
+      <path d="M 44 222 C 110 210, 174 218, 230 256 L 230 264 C 174 228, 114 220, 61 232 L 58 248 Z" fill="#ED8216"/>
+      <path d="M 416 222 C 350 210, 286 218, 230 256 L 230 264 C 286 228, 346 220, 399 232 L 402 248 Z" fill="#ED8216"/>
+
+      <!-- Pita / Sampul Bawah Melengkung (Hijau) -->
+      <path d="M 10 274 C 82 240, 158 232, 224 260 C 160 242, 92 252, 30 282 L 38 296 Z" fill="#009944"/>
+      <path d="M 450 274 C 378 240, 302 232, 236 260 C 300 242, 368 252, 430 282 L 422 296 Z" fill="#009944"/>
+
+      <!-- Teks Identitas Sekolah -->
+      <text x="230" y="284" text-anchor="middle" fill="#0083C9" font-family="'Arial Narrow', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="25" letter-spacing="0.4">SMPIT AL MADINAH</text>
+      <text x="230" y="299" text-anchor="middle" fill="#009944" font-family="'Segoe UI', Arial, sans-serif" font-weight="800" font-size="11.2" letter-spacing="0.5">TANJUNGPINANG - KEPULAUAN RIAU</text>
+    </symbol>
+  </svg>
+
+  <!-- Header CBT (Frosted Luxury Glass Bar) -->
+  <header class="glass-header py-3 px-4 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-10 rounded-2xl bg-white/95 border border-white p-1.5 flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-full h-full" role="img" aria-label="Logo SMPIT Al Madinah Tanjungpinang">
+            <use href="#logo-smpit-al-madinah"></use>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold tracking-tight text-[#104032] flex items-center gap-2 flex-wrap">
+            CBT Sumatif Semester Ganjil
+            <span class="text-[10px] font-bold bg-[#E1F3EC] text-[#157555] px-2.5 py-0.5 rounded-full border border-[#BFE4D5]">SMPIT Al Madinah</span>
+          </h1>
+          <p class="text-[11px] text-[#5B746B] font-medium">30 Butir Soal • Terhubung Database Spreadsheet</p>
+        </div>
+      </div>
+
+      <!-- Mode Switcher Pills -->
+      <div class="flex items-center gap-1 bg-white/75 backdrop-blur-md p-1 rounded-full border border-white shadow-sm text-xs">
+        <button id="btn-nav-siswa" onclick="switchView('siswa')" class="px-4 py-1.5 rounded-full font-semibold transition bg-[#1A8B66] text-white shadow-sm">
+          Siswa
+        </button>
+        <button id="btn-nav-guru" onclick="switchView('guru')" class="px-4 py-1.5 rounded-full font-semibold text-[#4B685F] hover:text-[#104032] transition">
+          Guru (Pengawas)
+        </button>
+        <button id="btn-nav-ortu" onclick="switchView('ortu')" class="px-4 py-1.5 rounded-full font-semibold text-[#4B685F] hover:text-[#104032] transition">
+          Orang Tua
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <div class="flex items-center gap-1.5 bg-white/80 px-3 py-1.5 rounded-full border border-white shadow-sm">
+          <span id="global-conn-indicator" class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="global-conn-text" class="text-[#275144] font-semibold text-[11px]">Online (Tersambung)</span>
+        </div>
+        <button onclick="toggleSimulasiOffline()" id="btn-toggle-offline" class="bg-white/80 hover:bg-white px-3.5 py-1.5 rounded-full border border-[#D4E4DD] text-[11px] font-semibold text-[#31584B] shadow-sm transition">
+          Simulasi Putus Wi-Fi
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto p-3 sm:p-5 md:p-7">
+
+    <!-- 1. DASHBOARD SISWA -->
+    <section id="view-siswa" class="space-y-6">
+
+      <!-- Login Screen Siswa (Luxury Glassmorphism Onboarding Card) -->
+      <div id="siswa-login-screen" class="max-w-[460px] mx-auto mt-3 sm:mt-6 glass-panel rounded-[34px] overflow-hidden">
+        <!-- Hero Mint-to-Cream Header -->
+        <div class="glass-mint-hero px-6 pt-7 pb-6 text-center relative overflow-hidden">
+          <div class="w-40 sm:w-48 mx-auto mb-4 px-4 py-3 bg-white/92 backdrop-blur-md rounded-[24px] border border-white shadow-[0_14px_30px_-14px_rgba(16,64,50,0.2)] flex items-center justify-center">
+            <svg class="w-full h-auto aspect-[460/306]" role="img" aria-label="Logo SMPIT Al Madinah Tanjungpinang - Kepulauan Riau">
+              <use href="#logo-smpit-al-madinah"></use>
+            </svg>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-white text-[11px] font-bold text-[#157555] tracking-wide mb-2.5 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#1E946D]"></span>
+            SMPIT Al Madinah Tanjungpinang
+          </span>
+          <h2 class="text-[21px] sm:text-[23px] font-extrabold text-[#103D2F] leading-snug tracking-tight">
+            Sumatif Semester Ganjil Pendidikan Agama Islam Kelas VII
+          </h2>
+          <p class="text-xs sm:text-[13px] text-[#4C6A60] mt-1.5 font-medium">
+            30 Butir Soal Resmi • Sistem Penilaian Otomatis
+          </p>
+
+          <!-- 3 Mini Info Pills -->
+          <div class="grid grid-cols-3 gap-2 mt-5">
+            <div class="bg-white/80 backdrop-blur-sm rounded-2xl py-2.5 px-2 border border-white shadow-sm">
+              <span class="block text-[10px] font-semibold text-[#5E7B71]">Jumlah Soal</span>
+              <strong class="text-xs sm:text-sm font-extrabold text-[#104032]">30 Butir</strong>
+            </div>
+            <div class="bg-[#FFF5E7]/90 backdrop-blur-sm rounded-2xl py-2.5 px-2 border border-white shadow-sm">
+              <span class="block text-[10px] font-semibold text-[#8A6740]">Durasi</span>
+              <strong id="info-durasi-login" class="text-xs sm:text-sm font-extrabold text-[#5E3E18]">75 Menit</strong>
+            </div>
+            <div class="bg-[#E5F6EE]/90 backdrop-blur-sm rounded-2xl py-2.5 px-2 border border-white shadow-sm">
+              <span class="block text-[10px] font-semibold text-[#3C7662]">Skor Maks</span>
+              <strong class="text-xs sm:text-sm font-extrabold text-[#12694C]">100 Poin</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Area -->
+        <div class="px-6 sm:px-8 py-6">
+          <form id="form-login-siswa" onsubmit="handleLoginSiswa(event)" class="space-y-4">
+            <div>
+              <label for="login-kelas" class="block text-xs font-bold text-[#2B5346] mb-1.5 ml-1">1. Pilih Kelas</label>
+              <select id="login-kelas" class="luxury-input w-full px-4 py-3 rounded-2xl text-sm font-medium cursor-pointer" required>
+                <option value="">-- Pilih Kelas --</option>
+                <option value="VII Alexandria">VII Alexandria</option>
+                <option value="VII Granada">VII Granada</option>
+                <option value="VII Istanbul">VII Istanbul</option>
+                <option value="VII Jeddah">VII Jeddah</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="login-siswa-nama" class="block text-xs font-bold text-[#2B5346] mb-1.5 ml-1">2. Nama Lengkap Siswa</label>
+              <input type="text" id="login-siswa-nama" placeholder="Ketik nama lengkap Anda..." autocomplete="name" class="luxury-input w-full px-4 py-3 rounded-2xl text-sm font-medium placeholder:text-[#86A096]" required>
+            </div>
+
+            <div>
+              <label for="login-pass-soal" class="block text-xs font-bold text-[#2B5346] mb-1.5 ml-1">3. Token Soal (Dari Pengawas)</label>
+              <input type="text" id="login-pass-soal" placeholder="Masukkan token dari pengawas..." autocomplete="off" class="luxury-input w-full px-4 py-3 rounded-2xl text-sm uppercase tracking-[0.2em] font-mono font-extrabold text-[#104032] placeholder:tracking-normal placeholder:font-sans placeholder:font-medium placeholder:text-[#86A096]" required>
+            </div>
+
+            <div id="login-error-msg" class="hidden text-xs text-rose-700 bg-rose-50/95 border border-rose-200 px-4 py-3 rounded-2xl font-semibold"></div>
+
+            <!-- Signature Pill CTA -->
+            <button type="submit" id="btn-login-submit" class="btn-luxury-emerald w-full py-2.5 pl-6 pr-2.5 rounded-full font-bold text-sm flex items-center justify-between mt-3">
+              <span class="flex-1 text-center pl-4">Mulai Ujian Sekarang</span>
+              <span class="w-9 h-9 rounded-full bg-white text-[#17825F] flex items-center justify-center shadow-sm shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </span>
+            </button>
+          </form>
+
+          <div class="mt-5 pt-4 border-t border-[#E1ECE7] flex items-center justify-center gap-2 text-[11px] text-[#5D776E] font-medium">
+            <span class="w-2 h-2 rounded-full bg-[#24A178]"></span>
+            <span>Durasi 75 menit • Jawaban otomatis tersimpan aman</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Area Ujian Siswa -->
+      <div id="siswa-exam-screen" class="hidden space-y-5 no-copy-zone" oncopy="return false" oncut="return false" onpaste="return false" oncontextmenu="return false" ondragstart="return false">
+        
+        <!-- Header CBT (Frosted Glass Bar) -->
+        <div class="glass-panel rounded-[26px] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="bg-white/95 border border-white px-2.5 py-1.5 rounded-2xl hidden sm:flex items-center justify-center w-16 h-11 shadow-sm shrink-0">
+              <svg class="w-full h-full" role="img" aria-label="Logo SMPIT Al Madinah">
+                <use href="#logo-smpit-al-madinah"></use>
+              </svg>
+            </div>
+            <div>
+              <h2 id="exam-user-nama" class="font-extrabold text-[#103D2F] text-sm sm:text-base leading-tight">-</h2>
+              <p id="exam-user-info" class="text-xs text-[#547167] font-medium mt-0.5">-</p>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex items-center gap-2.5 sm:gap-3 ml-auto flex-wrap">
+            <div class="flex items-center bg-white/80 rounded-full p-1 border border-white shadow-sm text-xs">
+              <button onclick="setFontSize('14px')" title="Perkecil Font" class="px-2.5 py-1 text-[#2E5448] hover:bg-[#E4F4ED] rounded-full font-semibold transition">A-</button>
+              <button onclick="setFontSize('16px')" title="Ukuran Normal" class="px-2.5 py-1 text-[#104032] hover:bg-[#E4F4ED] rounded-full font-bold transition">A</button>
+              <button onclick="setFontSize('20px')" title="Perbesar Font" class="px-2.5 py-1 text-[#104032] hover:bg-[#E4F4ED] rounded-full font-extrabold transition">A+</button>
+            </div>
+
+            <span id="sync-pill" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#E2F5EC] text-[#146C4E] border border-[#BDE4D3]">
+              <span id="sync-pill-dot" class="w-2 h-2 rounded-full bg-[#1C8E69]"></span>
+              <span id="sync-pill-text">Tersimpan</span>
+            </span>
+
+            <div id="timer-box" class="flex items-center gap-2 glass-warm-banner text-[#6A4519] px-4 py-1.5 rounded-full font-mono font-extrabold text-sm sm:text-base shadow-sm">
+              <svg class="w-4 h-4 text-[#C67C28]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span id="exam-timer">01:15:00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Grid Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          
+          <div class="lg:col-span-8 glass-panel rounded-[30px] p-5 sm:p-7 space-y-6">
+            <div class="border-b border-[#E3EFEA] pb-4 space-y-3">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span id="soal-nomor-badge" class="bg-gradient-to-r from-[#239F76] to-[#167E5C] text-white px-4 py-1.5 rounded-full font-bold text-xs sm:text-sm shadow-sm">
+                    Soal No. 1 dari 30
+                  </span>
+                  <span id="soal-bentuk-badge" class="text-xs font-bold px-3.5 py-1.5 rounded-full glass-warm-banner text-[#784F1E]">
+                    Memuat...
+                  </span>
+                </div>
+                <span id="soal-bobot-badge" class="text-xs text-[#4C6B60] font-semibold bg-white/85 px-3 py-1 rounded-full border border-[#DDEBE4]">Bobot Maks: 3 Poin</span>
+              </div>
+              
+              <div id="soal-hierarki-box" class="glass-mint-pill rounded-2xl p-3.5 text-xs text-[#254A3E] space-y-1"></div>
+            </div>
+
+            <div id="soal-konten" class="exam-text text-[#163A2E] space-y-4"></div>
+
+            <div id="soal-opsi-container" class="space-y-3 pt-1"></div>
+
+            <div class="border-t border-[#E3EFEA] pt-5 flex flex-wrap items-center justify-between gap-3">
+              <button id="btn-soal-prev" onclick="navigasiSoal(-1)" class="px-5 py-2.5 bg-white/90 hover:bg-white text-[#234C3F] border border-[#CFE2DA] font-bold rounded-full text-sm flex items-center gap-1.5 shadow-sm transition disabled:opacity-40">
+                ← Sebelumnya
+              </button>
+
+              <label class="flex items-center gap-2 cursor-pointer bg-[#FFF5DF] hover:bg-[#FDEBC3] text-[#7A510E] border border-[#F3D283] px-4 py-2.5 rounded-full text-sm font-bold transition select-none shadow-sm">
+                <input type="checkbox" id="check-ragu" onchange="toggleRaguCurrent()" class="w-4 h-4 accent-[#D99B16] rounded">
+                <span>Ragu-ragu</span>
+              </label>
+
+              <button id="btn-soal-next" onclick="navigasiSoal(1)" class="btn-luxury-emerald px-6 py-2.5 font-bold rounded-full text-sm flex items-center gap-1.5">
+                Berikutnya →
+              </button>
+            </div>
+          </div>
+
+          <!-- Sidebar Navigasi Nomor -->
+          <div class="lg:col-span-4 glass-panel rounded-[30px] p-5 space-y-4">
+            <div class="space-y-2.5 pb-3 border-b border-[#E3EFEA]">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-[#103D2F] text-sm tracking-tight">Daftar Nomor Soal</h3>
+                <span class="text-xs font-bold text-[#17825F] bg-[#E3F5ED] px-3 py-1 rounded-full border border-[#C3E6D7]"><strong id="stat-terjawab-count">0</strong> / 30</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[#E5EFEA] overflow-hidden">
+                <div id="exam-progress-bar" class="h-full rounded-full bg-gradient-to-r from-[#25A47A] to-[#167E5C] transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div id="grid-nomor-soal" class="grid grid-cols-5 gap-2.5 max-h-[360px] overflow-y-auto p-1"></div>
+
+            <div class="pt-3 border-t border-[#E3EFEA] grid grid-cols-1 gap-2 text-xs text-[#4C695F] font-medium">
+              <div class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-md bg-gradient-to-br from-[#24A178] to-[#17825F] shadow-sm"></span><span>Sudah Dijawab</span></div>
+              <div class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-md bg-gradient-to-br from-[#FBD976] to-[#F1BC3C] border border-[#DDA422]"></span><span>Ragu-ragu</span></div>
+              <div class="flex items-center gap-2.5"><span class="w-4 h-4 rounded-md bg-white border border-[#C4DAD1]"></span><span>Belum Dijawab</span></div>
+            </div>
+
+            <button onclick="bukaModalKonfirmasiSubmit()" class="btn-luxury-emerald w-full mt-3 py-2.5 pl-6 pr-2.5 rounded-full font-bold text-sm flex items-center justify-between">
+              <span class="flex-1 text-center pl-4">Selesaikan Ujian</span>
+              <span class="w-8 h-8 rounded-full bg-white text-[#17825F] flex items-center justify-center shadow-sm shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hasil Ujian Siswa -->
+      <div id="siswa-result-screen" class="hidden max-w-lg mx-auto glass-panel rounded-[34px] p-7 sm:p-8 text-center space-y-6">
+        <div class="w-16 h-16 bg-gradient-to-br from-[#25A47A] to-[#167E5C] text-white rounded-full flex items-center justify-center mx-auto shadow-lg shadow-[#17825F]/30">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+        </div>
+
+        <div>
+          <h2 class="text-2xl font-extrabold text-[#103D2F] tracking-tight">Ujian Berhasil Diselesaikan!</h2>
+          <p id="result-siswa-info" class="text-sm text-[#4D6B61] font-medium mt-1">-</p>
+          <p id="result-sheet-status" class="text-xs text-[#157857] font-semibold mt-1">Seluruh 30 butir rincian jawaban tersimpan dan dianalisis.</p>
+        </div>
+
+        <div class="glass-mint-hero rounded-[26px] p-6 border border-white shadow-sm">
+          <span class="text-xs font-extrabold text-[#167A59] uppercase tracking-wider">Skor Akhir Siswa</span>
+          <div id="result-skor-display" class="text-5xl font-black text-[#103D2F] my-2">0</div>
+          <div class="flex justify-center flex-wrap gap-3 mt-3 text-xs sm:text-sm">
+            <span class="bg-white/85 px-3 py-1 rounded-full text-[#157857] font-bold border border-white">Benar Penuh: <strong id="result-benar-count">0</strong></span>
+            <span class="bg-[#FFF4DC]/90 px-3 py-1 rounded-full text-[#8B5D10] font-bold border border-white">Skor Parsial: <strong id="result-parsial-count">0</strong></span>
+            <span class="bg-rose-50/95 px-3 py-1 rounded-full text-rose-700 font-bold border border-white">Salah/Kosong: <strong id="result-salah-count">0</strong></span>
+          </div>
+          <div id="result-rincian-bobot" class="mt-3 text-xs text-[#31584B] font-semibold">
+            PG: 0/30 • Kategori: 0/30 • PGMCMA: 0/40
+          </div>
+          <div class="mt-3 pt-3 border-t border-white/80 text-xs text-[#4C6B60]">
+            Penilaian: <strong>Pedoman Penskoran Dokumen (Total Skor Maksimal 100)</strong>
+          </div>
+        </div>
+
+        <!-- Tombol Cadangan Bukti Hasil (Berguna jika sinyal sempat terputus) -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="salinBuktiHasil()" class="bg-white/90 hover:bg-white text-[#234C3F] border border-[#CFE2DA] font-bold py-2.5 rounded-full text-xs transition shadow-sm">
+            Salin Bukti Hasil
+          </button>
+          <button onclick="unduhBuktiHasil()" class="bg-white/90 hover:bg-white text-[#234C3F] border border-[#CFE2DA] font-bold py-2.5 rounded-full text-xs transition shadow-sm">
+            Unduh Bukti (.txt)
+          </button>
+        </div>
+
+        <button id="btn-retry-submit" onclick="kirimUlangJawabanTertunda()" class="hidden w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-3 rounded-full transition shadow-md">
+          Kirim Ulang ke Server
+        </button>
+
+        <button onclick="logoutSiswa()" class="btn-luxury-emerald w-full py-3 rounded-full font-bold text-sm">
+          Kembali ke Halaman Awal
+        </button>
+      </div>
+
+    </section>
+
+    <!-- 2. DASHBOARD GURU / PENGAWAS -->
+    <section id="view-guru" class="hidden space-y-6">
+
+      <div id="guru-auth-box" class="max-w-sm mx-auto mt-6 glass-panel p-7 rounded-[32px] space-y-4">
+        <div class="w-12 h-12 rounded-2xl glass-mint-pill text-[#167E5C] flex items-center justify-center">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <div>
+          <h3 class="text-lg font-extrabold text-[#103D2F]">Login Pengawas / Guru</h3>
+          <p class="text-xs text-[#547167] mt-1">Akses monitoring peserta ujian, reset login, dan analisis capaian 30 butir soal.</p>
+        </div>
+        <div class="space-y-3 pt-1">
+          <input type="password" id="guru-pass-input" placeholder="Masukkan password pengawas..." class="luxury-input w-full px-4 py-3 rounded-2xl text-sm">
+          <button onclick="handleLoginGuru()" class="btn-luxury-emerald w-full py-3 rounded-full font-bold text-sm">
+            Masuk Dashboard Pengawas
+          </button>
+        </div>
+      </div>
+
+      <div id="guru-content-box" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 glass-panel p-5 rounded-[26px]">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#103D2F]">Dashboard Pengawas CBT - Sumatif Semester Ganjil</h2>
+            <p class="text-xs text-[#567369] font-medium">SMPIT Al Madinah • Database Real-time Spreadsheet • 30 Soal</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="refreshDataGuru()" class="px-4 py-2 bg-white/90 hover:bg-white text-[#234C3F] border border-[#CFE2DA] text-xs font-bold rounded-full shadow-sm transition">Muat Ulang</button>
+            <button onclick="exportToCSV()" class="btn-luxury-emerald px-4 py-2 text-xs font-bold rounded-full">Ekspor CSV</button>
+            <button onclick="logoutGuru()" class="px-4 py-2 bg-rose-50/95 text-rose-700 hover:bg-rose-100 border border-rose-200 text-xs font-bold rounded-full transition">Keluar</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="glass-card p-4 rounded-[24px]">
+            <span class="text-xs text-[#5A776D] font-semibold">Total Peserta</span>
+            <div id="stat-total-siswa" class="text-2xl font-extrabold text-[#103D2F] mt-1">0</div>
+          </div>
+          <div class="glass-mint-pill p-4 rounded-[24px]">
+            <span class="text-xs text-[#177E5C] font-semibold">Sedang Ujian</span>
+            <div id="stat-active-siswa" class="text-2xl font-extrabold text-[#136D4F] mt-1">0</div>
+          </div>
+          <div class="glass-warm-banner p-4 rounded-[24px]">
+            <span class="text-xs text-[#8C5F29] font-semibold">Telah Selesai</span>
+            <div id="stat-selesai-siswa" class="text-2xl font-extrabold text-[#674216] mt-1">0</div>
+          </div>
+          <div class="bg-rose-50/85 backdrop-blur-md p-4 rounded-[24px] border border-rose-200/80 shadow-sm">
+            <span class="text-xs text-rose-700 font-semibold">Pelanggaran Tercatat</span>
+            <div id="stat-total-pelanggaran" class="text-2xl font-extrabold text-rose-700 mt-1">0</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4">
+          <div class="glass-card p-4 rounded-[24px] text-center">
+            <span class="text-xs text-[#5A776D] font-semibold">Rata-rata Nilai</span>
+            <div id="stat-skor-avg" class="text-2xl font-black text-[#17825F] mt-1">-</div>
+          </div>
+          <div class="glass-card p-4 rounded-[24px] text-center">
+            <span class="text-xs text-[#198763] font-semibold">Nilai Tertinggi</span>
+            <div id="stat-skor-max" class="text-2xl font-black text-[#146D50] mt-1">-</div>
+          </div>
+          <div class="glass-card p-4 rounded-[24px] text-center">
+            <span class="text-xs text-rose-600 font-semibold">Nilai Terendah</span>
+            <div id="stat-skor-min" class="text-2xl font-black text-rose-600 mt-1">-</div>
+          </div>
+        </div>
+
+        <div class="inline-flex bg-white/75 backdrop-blur-md p-1 rounded-full border border-white shadow-sm text-xs sm:text-sm font-bold gap-1">
+          <button onclick="switchGuruTab('monitoring')" id="guru-tab-btn-monitoring" class="px-5 py-2 rounded-full bg-[#1A8B66] text-white shadow-sm transition">
+            Live Monitoring & Reset Login
+          </button>
+          <button onclick="switchGuruTab('analisis')" id="guru-tab-btn-analisis" class="px-5 py-2 rounded-full text-[#4C6B60] hover:text-[#103D2F] transition">
+            Analisis Capaian Kompetensi Soal
+          </button>
+        </div>
+
+        <div id="guru-tab-monitoring" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <label class="text-xs font-semibold text-[#4D6A60]">Filter Kelas:</label>
+              <select id="guru-filter-kelas" onchange="renderTabelGuru()" class="luxury-input text-xs px-3.5 py-2 rounded-full font-medium">
+                <option value="ALL">Semua Kelas</option>
+              </select>
+
+              <label class="text-xs font-semibold text-[#4D6A60] ml-2">Status:</label>
+              <select id="guru-filter-status" onchange="renderTabelGuru()" class="luxury-input text-xs px-3.5 py-2 rounded-full font-medium">
+                <option value="ALL">Semua Status</option>
+                <option value="Active">Sedang Ujian</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Pelanggaran">Ada Pelanggaran</option>
+              </select>
+
+              <input type="text" id="guru-search-siswa" oninput="renderTabelGuru()" placeholder="Cari nama / ID..." class="luxury-input text-xs px-4 py-2 rounded-full ml-1">
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-[26px] overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#E8F4EE]/85 border-b border-[#D4E6DE] text-[#265042] font-bold uppercase">
+                <tr>
+                  <th class="p-3.5">ID</th>
+                  <th class="p-3.5">Nama Siswa</th>
+                  <th class="p-3.5">Kelas</th>
+                  <th class="p-3.5">Status</th>
+                  <th class="p-3.5 text-center">Pelanggaran</th>
+                  <th class="p-3.5">Skor</th>
+                  <th class="p-3.5 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="guru-tbody-siswa" class="divide-y divide-[#E4EFEA]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="guru-tab-analisis" class="hidden space-y-6">
+          <div class="glass-panel p-6 rounded-[28px]">
+            <h4 class="font-extrabold text-[#103D2F] mb-1">Capaian Domain Kompetensi Soal</h4>
+            <p id="guru-analisis-subtitle" class="text-xs text-[#547167] mb-4">Distribusi penguasaan kompetensi peserta ujian</p>
+            <div class="max-h-[380px]">
+              <canvas id="chart-guru-indikator"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DASHBOARD ORANG TUA -->
+    <section id="view-ortu" class="hidden space-y-6">
+      <div class="max-w-2xl mx-auto glass-panel p-7 rounded-[32px] text-center space-y-4">
+        <span class="inline-block px-3.5 py-1 rounded-full glass-mint-pill text-[11px] font-bold text-[#157555]">Portal Orang Tua / Wali</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-[#103D2F] tracking-tight">Laporan Hasil Sumatif Semester Ganjil</h2>
+        <p class="text-xs text-[#547167] font-medium">SMPIT Al Madinah • Cari nama putra/putri Anda untuk melihat ringkasan capaian kompetensi.</p>
+
+        <div class="relative text-left max-w-md mx-auto pt-1">
+          <input type="text" id="ortu-search-input" oninput="handleOrtuSearch(this.value)" placeholder="Ketik minimal 2 huruf nama anak..." class="luxury-input w-full px-5 py-3 rounded-full text-sm">
+          <div id="ortu-search-results" class="hidden absolute top-full left-0 right-0 mt-2 bg-white/95 backdrop-blur-xl border border-white rounded-2xl shadow-xl z-20 max-h-60 overflow-y-auto divide-y divide-[#E8F1EC]"></div>
+        </div>
+      </div>
+
+      <div id="ortu-report-card" class="hidden max-w-3xl mx-auto glass-panel rounded-[32px] p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between border-b border-[#E3EFEA] pb-4 gap-3">
+          <div>
+            <h3 id="ortu-nama-anak" class="text-2xl font-extrabold text-[#103D2F]">-</h3>
+            <p id="ortu-kelas-anak" class="text-sm text-[#547167] font-medium">-</p>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-[#6B857C] font-semibold">Predikat Capaian</span>
+            <div id="ortu-predikat-badge" class="font-bold text-sm px-3.5 py-1 rounded-full border mt-1">-</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="glass-mint-hero rounded-[24px] p-5 text-center border border-white">
+            <span class="text-xs font-extrabold text-[#157656] uppercase">Skor Siswa (Skala 100)</span>
+            <div id="ortu-skor-anak" class="text-4xl font-black text-[#103D2F] my-1.5">0</div>
+            <span class="text-xs text-[#4C6B60] font-medium">Pedoman Penskoran Dokumen (Skor Maks 100)</span>
+          </div>
+
+          <div class="glass-warm-banner rounded-[24px] p-5 text-center">
+            <span id="ortu-label-avg-kelas" class="text-xs font-extrabold text-[#7D5421] uppercase">Rata-rata Kelas</span>
+            <div id="ortu-skor-kelas" class="text-4xl font-black text-[#583912] my-1.5">-</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 text-center text-xs" id="ortu-domain-cards">
+          <div class="glass-card p-3.5 rounded-[20px]">
+            <span id="ortu-domain-label-0" class="text-[#59766C] font-semibold block truncate" title="Domain 1">Kompetensi 1</span>
+            <strong id="ortu-skor-tekstual" class="text-lg font-extrabold text-[#103D2F] block mt-0.5">-</strong>
+            <span class="text-[10px] text-[#7D968D] block">Domain 1</span>
+          </div>
+          <div class="glass-card p-3.5 rounded-[20px]">
+            <span id="ortu-domain-label-1" class="text-[#59766C] font-semibold block truncate" title="Domain 2">Kompetensi 2</span>
+            <strong id="ortu-skor-evaluasi" class="text-lg font-extrabold text-[#103D2F] block mt-0.5">-</strong>
+            <span class="text-[10px] text-[#7D968D] block">Domain 2</span>
+          </div>
+          <div class="glass-card p-3.5 rounded-[20px]">
+            <span id="ortu-domain-label-2" class="text-[#59766C] font-semibold block truncate" title="Domain 3">Kompetensi 3</span>
+            <strong id="ortu-skor-inferensial" class="text-lg font-extrabold text-[#103D2F] block mt-0.5">-</strong>
+            <span class="text-[10px] text-[#7D968D] block">Domain 3</span>
+          </div>
+        </div>
+
+        <div class="glass-card p-5 rounded-[24px]">
+          <h4 id="ortu-chart-title" class="font-extrabold text-sm text-[#103D2F] mb-3">Analisis Penguasaan Kompetensi Soal</h4>
+          <div class="max-w-md mx-auto">
+            <canvas id="chart-ortu-radar"></canvas>
+          </div>
+        </div>
+
+        <!-- Tombol Cetak Soal & Pembahasan -->
+        <div class="border-t border-[#E3EFEA] pt-5 mt-5">
+          <button onclick="cetakSoalPembahasan()" class="btn-luxury-emerald w-full py-3 px-6 rounded-full font-bold text-sm flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            Cetak Soal & Pembahasan
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Area Render Khusus Cetak Print -->
+  <div id="print-area" class="hidden text-black p-6"></div>
+
+  <!-- Modals (Glassmorphism Style) -->
+  <div id="modal-notifikasi-umum" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="glass-panel rounded-[30px] max-w-sm w-full p-6 text-center space-y-4">
+      <div class="w-12 h-12 glass-mint-pill text-[#167E5C] rounded-full flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div>
+        <h4 id="notif-judul" class="text-base font-extrabold text-[#103D2F]">Pemberitahuan</h4>
+        <p id="notif-pesan" class="text-xs text-[#4F6D63] mt-1 leading-relaxed">Pesan notifikasi.</p>
+      </div>
+      <button onclick="tutupNotifikasiModal()" class="btn-luxury-emerald w-full py-2.5 rounded-full text-xs font-bold">Tutup</button>
+    </div>
+  </div>
+
+  <div id="modal-konfirmasi-umum" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="glass-panel rounded-[30px] max-w-sm w-full p-6 text-center space-y-4">
+      <div class="w-12 h-12 bg-[#FFF4DC] text-[#B77B13] border border-[#F5D68B] rounded-full flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      </div>
+      <div>
+        <h4 id="confirm-modal-judul" class="text-base font-extrabold text-[#103D2F]">Konfirmasi Tindakan</h4>
+        <p id="confirm-modal-pesan" class="text-xs text-[#4F6D63] mt-1 leading-relaxed">Apakah Anda yakin ingin melanjutkan?</p>
+      </div>
+      <div class="flex gap-2.5">
+        <button id="btn-confirm-cancel" class="flex-1 bg-white/90 hover:bg-white text-[#2E5448] border border-[#CFE2DA] font-bold py-2.5 rounded-full text-xs transition">Batal</button>
+        <button id="btn-confirm-ok" class="btn-luxury-emerald flex-1 font-bold py-2.5 rounded-full text-xs">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-peringatan-curang" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white/95 backdrop-blur-xl rounded-[30px] max-w-md w-full p-6 text-center space-y-4 shadow-2xl border-2 border-rose-400">
+      <div class="w-16 h-16 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+      </div>
+      <div>
+        <h3 class="text-xl font-black text-rose-600 uppercase tracking-wide">Peringatan Berpindah Tab!</h3>
+        <p class="text-sm text-[#314E44] mt-2">Anda terdeteksi meninggalkan halaman ujian. Seluruh aktivitas ini dicatat oleh pengawas.</p>
+      </div>
+      <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3 text-xs text-rose-800 font-semibold">
+        Pelanggaran Ke: <span id="modal-pelanggaran-count" class="text-rose-900 text-base font-bold">1</span> dari Maksimal <span id="modal-pelanggaran-maks">5</span> Kali
+      </div>
+      <button onclick="matikanAlarmDanLanjut()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-full shadow-md transition">Saya Mengerti dan Kembali Mengerjakan</button>
+    </div>
+  </div>
+
+  <div id="modal-konfirmasi-submit" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop">
+    <div class="glass-panel rounded-[30px] max-w-md w-full p-6 space-y-5">
+      <div>
+        <h3 class="text-lg font-extrabold text-[#103D2F]">Konfirmasi Selesai Ujian</h3>
+        <p class="text-xs text-[#537167] mt-1">Periksa kembali ringkasan jawaban Anda sebelum mengirim ke sistem. Jawaban yang sudah dikirim tidak dapat diubah kembali.</p>
+      </div>
+      <div class="grid grid-cols-3 gap-2.5 text-center text-xs">
+        <div class="glass-mint-pill p-3 rounded-2xl"><span class="text-[#157555] block font-semibold">Terjawab</span><strong id="modal-stat-terjawab" class="text-lg text-[#104032] font-extrabold">0</strong></div>
+        <div class="glass-warm-banner p-3 rounded-2xl"><span class="text-[#8B5D10] block font-semibold">Ragu-ragu</span><strong id="modal-stat-ragu" class="text-lg text-[#66410A] font-extrabold">0</strong></div>
+        <div class="glass-card p-3 rounded-2xl"><span class="text-[#59756B] block font-semibold">Kosong</span><strong id="modal-stat-kosong" class="text-lg text-[#1E3E33] font-extrabold">30</strong></div>
+      </div>
+      <div class="flex gap-3 pt-1">
+        <button onclick="tutupModalSubmit()" class="flex-1 bg-white/90 hover:bg-white text-[#2A5144] border border-[#CFE2DA] font-bold py-3 rounded-full text-xs transition">Batal & Lanjut</button>
+        <button onclick="prosesSubmitFinal()" class="btn-luxury-emerald flex-1 font-bold py-3 rounded-full text-xs">Ya, Kirim Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SINGLE CONSOLIDATED SCRIPT BLOCK -->
+  <script>
+    /* ========================================================================= */
+    /* 1. KONFIGURASI UJIAN (GURU CUKUP EDIT BAGIAN INI SAJA)                    */
+    /*    Aturan edit: ubah teks di dalam tanda kutip '...' tanpa menghapus      */
+    /*    tanda kutip maupun tanda koma (,) di akhir baris.                      */
+    /* ========================================================================= */
+    const KONFIGURASI_UJIAN = {
+      namaTryout: 'Sumatif Semester Ganjil Pendidikan Agama Islam Kelas VII',
+      daftarKelas: ['VII Alexandria', 'VII Granada', 'VII Istanbul', 'VII Jeddah'],
+      tokenUjian: 'PAI7GANJIL',     // Ganti token masuk siswa di sini (huruf kapital, tanpa spasi)
+      passwordGuru: 'guru123',      // Ganti password untuk masuk ke tab Guru (Pengawas)
+      durasiMenit: 75,              // Durasi ujian (menit)
+      maksPelanggaran: 5,           // Batas pindah tab sebelum ujian otomatis dikumpulkan
+      intervalPantauanDetik: 25,    // Jeda kirim update ke tab "Pantauan Live" Google Sheets (detik)
+      googleScriptUrl: ''           // Tempel URL Aplikasi Web Google Apps Script (/exec) di sini
+    };
+
+    const NAMA_TRYOUT = KONFIGURASI_UJIAN.namaTryout;
+    const DAFTAR_KELAS_RESMI = KONFIGURASI_UJIAN.daftarKelas;
+
+    /* ========================================================================= */
+    /* 2. BANK SOAL RESMI - PENDIDIKAN AGAMA DAN BUDI PEKERTI KELAS VII GANJIL   */
+    /*    Sumber   : Kartu_Soal_PAI KELAS VII SEM GANJIL.pdf (30 Butir Soal)     */
+    /*    Penyusun : VIRGITA SEPTIANI PUTRI, S.Pd. (SMPIT AL MADINAH)            */
+    /*    Pedoman Penskoran Dokumen:                                             */
+    /*    - No. 01-10 (PG)       : Benar = 3, Salah/Kosong = 0 (Maks 30)         */
+    /*    - No. 11-20 (Kategori) : 1/pernyataan benar, 0 salah/kosong (Maks 30)  */
+    /*    - No. 21-30 (PGMCMA)   : Tepat 2 benar = 4, 1 benar tanpa salah = 2,   */
+    /*                             ada salah / >2 pilihan / kosong = 0 (Maks 40) */
+    /*    - Total Skor Maksimal  = 30 + 30 + 40 = 100                            */
+    /* ========================================================================= */
+    window.MOCK_BANK_SOAL = [
+      {
+        no: 1,
+        bentuk: 'Pilihan Ganda',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Memahami',
+        subkompetensi: "Al-Qur'an dan Hadis Petunjuk Hidup — Membaca QS. An-Nisa ayat 59 dengan tartil sesuai kaidah ilmu tajwid",
+        indikator: 'Disajikan lafaz QS. An-Nisa ayat 59, siswa dapat menentukan hukum bacaan tajwid pada lafaz yang digarisbawahi.',
+        kode: 'PAI-01',
+        skorMaks: 3,
+        visual: `
+          <div class="bg-white border-2 border-slate-200 rounded-xl p-4 sm:p-5 shadow-sm mb-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-3 pb-2 border-b border-slate-100">
+              STIMULUS (GAMBAR) QS. AN-NISA AYAT 59
+            </div>
+            <div class="arabic-text text-slate-900 bg-slate-50 border border-slate-200 rounded-lg p-4 sm:p-5 leading-loose">
+              يَا أَيُّهَا الَّذِينَ آمَنُوا أَطِيعُوا اللَّهَ وَأَطِيعُوا الرَّسُولَ وَأُولِي الْأَمْرِ مِنْكُمْ ۖ فَإِنْ تَنَازَعْتُمْ فِي شَيْءٍ فَرُدُّوهُ إِلَى اللَّهِ وَالرَّسُولِ إِنْ كُنْتُمْ تُؤْمِنُونَ بِاللَّهِ وَالْيَوْمِ الْآخِرِ ۚ ذَٰلِكَ <span style="border-bottom: 3px solid #DC2626; padding-bottom: 2px; font-weight: 700;">خَيْرٌ وَأَحْسَنُ</span> تَأْوِيلًا
+            </div>
+          </div>
+        `,
+        stimulus: '',
+        pertanyaan: 'Hukum bacaan pada lafaz yang bergaris bawah adalah',
+        opsi: [
+          'Izhar halqi, karena tanwin bertemu huruf halqi',
+          'Idgham bighunnah, karena tanwin bertemu huruf wau',
+          'Ikhfa haqiqi, karena tanwin bertemu huruf ikhfa',
+          'Iqlab, karena tanwin bertemu huruf ba'
+        ],
+        kunci: 1,
+        pembahasan: 'Jawaban: B. Pada lafaz خَيْرٌ وَأَحْسَنُ terdapat tanwin (dammatain) pada خَيْرٌ yang bertemu huruf wau (و). Wau termasuk huruf idgham bighunnah (ي، ن، م، و), sehingga bunyi tanwin dilebur ke huruf wau disertai dengung. Huruf hamzah pada أَحْسَنُ tidak bertemu langsung dengan tanwin, sehingga opsi A keliru; opsi C dan D juga tidak sesuai karena huruf yang ditemui tanwin bukan huruf ikhfa maupun ba.',
+        pedomanPenskoran: 'Jawaban benar (B) = skor 3; Jawaban salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 2,
+        bentuk: 'Pilihan Ganda',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Memahami',
+        subkompetensi: "Al-Qur'an dan Hadis Petunjuk Hidup — Menjelaskan pesan yang terkandung dalam QS. An-Nisa ayat 59.",
+        indikator: 'Disajikan terjemahan QS. An-Nisa ayat 59, siswa dapat menentukan dua pesan utama yang terkandung dalam ayat tersebut.',
+        kode: 'PAI-02',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">PESAN YANG TERKANDUNG DALAM QS. AN-NISA AYAT 59</div><p>Allah Swt. berfirman dalam QS. An-Nisa ayat 59:</p><p class="mt-2">"Wahai orang-orang yang beriman, taatilah Allah dan taatilah Rasul (Nabi Muhammad) serta ululamri (pemegang kekuasaan) di antara kamu. Jika kamu berbeda pendapat tentang sesuatu, kembalikanlah kepada Allah (Al-Qur'an) dan Rasul (sunahnya) jika kamu beriman kepada Allah dan hari Akhir. Yang demikian itu lebih baik (bagimu) dan lebih bagus akibatnya (di dunia dan di akhirat)."</p>`,
+        pertanyaan: 'Berdasarkan ayat tersebut, dua pesan utama yang terkandung di dalamnya adalah ...',
+        opsi: [
+          "Taat kepada Allah, Rasul, dan ululamri; apabila berselisih pendapat, dikembalikan kepada Al-Qur'an dan sunah",
+          'Taat hanya kepada ululamri apabila berselisih pendapat, diselesaikan dengan suara terbanyak',
+          'Taat kepada Allah saja; apabila berselisih pendapat, setiap orang boleh mengikuti pendapatnya sendiri',
+          'Taat kepada para ulama; apabila berselisih pendapat, diserahkan kepada adat istiadat setempat'
+        ],
+        kunci: 0,
+        pembahasan: "Jawaban: A. QS. An-Nisa ayat 59 memuat dua pesan pokok: (1) perintah menaati Allah, Rasul, dan ululamri (pemimpin) di antara orang beriman; (2) apabila terjadi perselisihan, persoalan dikembalikan kepada Allah (Al-Qur'an) dan Rasul (sunah/hadis). Opsi B, C, dan D hanya mengambil sebagian pihak yang wajib ditaati dan menyimpang dari cara penyelesaian perselisihan yang diperintahkan ayat.",
+        pedomanPenskoran: 'Jawaban benar (A) = skor 3; Jawaban salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 3,
+        bentuk: 'Pilihan Ganda',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Memahami',
+        subkompetensi: 'Mengenal Asmaul Husna dan Implementasinya dalam Kehidupan — Menjelaskan pengertian Asmaul Husna.',
+        indikator: "Disajikan terjemahan QS. Al-A'raf ayat 180, siswa dapat menentukan pengertian Asmaul Husna dengan tepat.",
+        kode: 'PAI-03',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">QS. AL-A'RAF AYAT 180</div><p>Allah Swt. berfirman dalam QS. Al-A'raf ayat 180:</p><p class="mt-2">"Allah memiliki Asmaulhusna (nama-nama yang terbaik). Maka, bermohonlah kepada-Nya dengan (menyebut)-nya dan tinggalkanlah orang-orang yang menyalahgunakan nama-nama-Nya. Mereka kelak akan mendapat balasan atas apa yang telah mereka kerjakan."</p>`,
+        pertanyaan: 'Berdasarkan ayat tersebut, pengertian Asmaul Husna yang tepat adalah',
+        opsi: [
+          'Nama-nama malaikat yang mulia dan selalu taat kepada Allah',
+          'Nama-nama para nabi dan rasul pilihan Allah',
+          'Nama-nama yang baik dan indah milik Allah Swt. yang menunjukkan kesempurnaan sifat-sifat-Nya',
+          'Gelar kehormatan yang diberikan kepada orang-orang bertakwa'
+        ],
+        kunci: 2,
+        pembahasan: "Jawaban: C. Secara bahasa, al-asma' berarti nama-nama dan al-husna berarti yang baik atau indah. Jadi, Asmaul Husna adalah nama-nama yang baik dan indah milik Allah Swt. yang menunjukkan kesempurnaan sifat-Nya. Ayat tersebut juga memerintahkan kita berdoa dengan menyebut nama-nama itu. Opsi A, B, dan D tidak berkaitan dengan nama-nama Allah.",
+        pedomanPenskoran: 'Jawaban benar (C) = skor 3; Jawaban salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 4,
+        bentuk: 'Pilihan Ganda',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Memahami',
+        subkompetensi: "Mengenal Asmaul Husna dan Implementasinya dalam Kehidupan — Mengidentifikasi makna Asmaul Husna Al-'Alim, Al-Khabir, As-Sami', dan Al-Bashir.",
+        indikator: 'Disajikan empat makna Asmaul Husna, siswa dapat memasangkan makna tersebut dengan nama Asmaul Husna yang sesuai.',
+        kode: 'PAI-04',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">MAKNA ASMAUL HUSNA AL-'ALIM, AL-KHABIR, AS-SAMI', DAN AL-BASHIR</div><p>Bu Guru menuliskan empat makna Asmaul Husna di papan tulis:</p><ol class="mt-2 space-y-1 pl-2"><li>(1) Allah Maha Mengetahui segala sesuatu</li><li>(2) Allah Maha Teliti, mengetahui segala sesuatu hingga yang paling rinci dan rahasia</li><li>(3) Allah Maha Mendengar</li><li>(4) Allah Maha Melihat</li></ol>`,
+        pertanyaan: 'Nama Asmaul Husna yang sesuai dengan makna nomor (1), (2), (3), dan (4) secara berurutan adalah',
+        opsi: [
+          "As-Sami', Al-Bashir, Al-'Alim, Al-Khabir",
+          "Al-Khabir, Al-'Alim, Al-Bashir, As-Sami'",
+          "Al-'Alim, As-Sami', Al-Khabir, Al-Bashir",
+          "Al-'Alim, Al-Khabir, As-Sami', Al-Bashir"
+        ],
+        kunci: 3,
+        pembahasan: "Jawaban: D. Al-'Alim berarti Maha Mengetahui; Al-Khabir berarti Maha Teliti, yakni mengetahui segala sesuatu hingga yang paling tersembunyi; As-Sami' berarti Maha Mendengar; dan Al-Bashir berarti Maha Melihat. Urutan yang tepat adalah opsi D, sedangkan opsi lainnya menukar pasangan nama dan makna.",
+        pedomanPenskoran: 'Jawaban benar (D) = skor 3; Jawaban salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 5,
+        bentuk: 'Pilihan Ganda',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Memahami',
+        subkompetensi: 'Salat dan Zikir sebagai Jalan Ketakwaan — Menjelaskan pengertian zikir berdasarkan QS. Al-Ahzab ayat 41-42.',
+        indikator: 'Disajikan lafaz dan terjemahan QS. Al-Ahzab ayat 41-42, siswa dapat menentukan pengertian zikir dengan tepat.',
+        kode: 'PAI-05',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">QS. AL-AHZAB AYAT 41-42</div><p>Allah Swt. berfirman dalam QS. Al-Ahzab ayat 41-42:</p><div class="arabic-text text-slate-900 my-3 bg-white p-3 rounded-lg border border-slate-200">يَأَيُّهَا الَّذِينَ آمَنُوا اذْكُرُوا اللهَ ذِكْرًا كَثِيرًا وَسَبِّحُوهُ بُكْرَةً وَأَصِيلًا</div><p>Artinya: "Wahai orang-orang yang beriman, ingatlah Allah dengan zikir sebanyak-banyaknya, dan bertasbihlah kepada-Nya pada waktu pagi dan petang."</p>`,
+        pertanyaan: 'Berdasarkan ayat tersebut, pengertian zikir yang tepat adalah ...',
+        opsi: [
+          'Mengingat Allah Swt. dengan hati, lisan, dan perbuatan pada setiap waktu dan keadaan',
+          "Membaca Al-Qur'an yang hanya dilakukan pada bulan Ramadan",
+          'Ibadah dengan ucapan dan gerakan tertentu yang diawali takbir dan diakhiri salam',
+          'Doa khusus yang hanya boleh dibaca setelah salat fardu'
+        ],
+        kunci: 0,
+        pembahasan: 'Jawaban: A. Secara bahasa, zikir berarti mengingat. Zikir adalah mengingat Allah dengan hati, lisan, dan perbuatan, kapan pun dan di mana pun, sesuai perintah "ingatlah Allah dengan zikir sebanyak-banyaknya" serta bertasbih pagi dan petang. Opsi C adalah pengertian salat, sedangkan opsi B dan D membatasi zikir pada waktu tertentu saja.',
+        pedomanPenskoran: 'Jawaban benar (A) = skor 3; Jawaban salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 6,
+        bentuk: 'Pilihan Ganda',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Memahami',
+        subkompetensi: "Salat dan Zikir sebagai Jalan Ketakwaan — Menjelaskan kandungan QS. Al-'Ankabut ayat 45 tentang salat dan zikir.",
+        indikator: "Disajikan lafaz dan terjemahan QS. Al-'Ankabut ayat 45, siswa dapat menentukan dua pesan utama tentang salat dan zikir dalam ayat tersebut.",
+        kode: 'PAI-06',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">KANDUNGAN QS. AL-'ANKABUT AYAT 45</div><p>Allah Swt. berfirman dalam QS. Al-'Ankabut ayat 45:</p><div class="arabic-text text-slate-900 my-3 bg-white p-3 rounded-lg border border-slate-200">أُتْلُ مَا أُوحِيَ إِلَيْكَ مِنَ الْكِتٰبِ وَأَقِمِ الصَّلُوةُ إِنَّ الصَّلوةَ تَنْهَى عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ وَلَذِكْرُ اللَّهِ أَكْبَرُ وَاللَّهُ يَعْلَمُ مَا تَصْنَعُوْنَ</div><p>Artinya: "Bacalah (Nabi Muhammad) Kitab (Al-Qur'an) yang telah diwahyukan kepadamu dan tegakkanlah salat. Sesungguhnya salat itu mencegah dari (perbuatan) keji dan mungkar. Sungguh, mengingat Allah (salat) itu lebih besar (keutamaannya daripada ibadah yang lain). Allah mengetahui apa yang kamu kerjakan."</p>`,
+        pertanyaan: 'Dua pesan utama yang terkandung dalam ayat tersebut adalah',
+        opsi: [
+          'Salat hanya wajib bagi orang dewasa; zikir cukup dilakukan sekali sehari',
+          'Salat menjamin seseorang menjadi kaya; zikir hanya sah dilakukan di masjid',
+          'Salat mencegah perbuatan keji dan mungkar; mengingat Allah (zikir) memiliki keutamaan yang lebih besar',
+          "Membaca Al-Qur'an lebih utama daripada salat; Allah tidak mengetahui perbuatan yang tersembunyi"
+        ],
+        kunci: 2,
+        pembahasan: "Jawaban: C. QS. Al-'Ankabut ayat 45 menegaskan bahwa salat yang ditegakkan dengan benar mencegah dari perbuatan keji dan mungkar, dan mengingat Allah (zikir) itu lebih besar keutamaannya. Ayat ditutup dengan penegasan bahwa Allah mengetahui apa yang dikerjakan manusia. Opsi A, B, dan D tidak terdapat dalam ayat, bahkan opsi D bertentangan dengan akhir ayat.",
+        pedomanPenskoran: 'Jawaban benar (C) = skor 3; Jawaban salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 7,
+        bentuk: 'Pilihan Ganda',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Memahami',
+        subkompetensi: 'Memuliakan Allah Swt. dengan Sujud kepada-Nya — Menjelaskan tuntunan sujud tilawah sesuai syariat Islam.',
+        indikator: 'Disajikan ilustrasi imam yang bersujud setelah membaca ayat sajdah, siswa dapat menentukan jenis sujud yang dilakukan.',
+        kode: 'PAI-07',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">TUNTUNAN SUJUD TILAWAH SESUAI SYARIAT ISLAM.</div><p>Pada salat Subuh hari Jumat, imam membaca QS. As-Sajdah. Ketika sampai pada ayat ke-15, imam bertakbir lalu bersujud satu kali sebelum melanjutkan bacaannya. Para makmum pun mengikuti gerakan imam tersebut.</p>`,
+        pertanyaan: 'Sujud yang dilakukan imam tersebut adalah ...',
+        opsi: [
+          'Sujud syukur, karena dilakukan ketika memperoleh nikmat',
+          'Sujud sahwi, karena imam lupa melakukan rukuk',
+          'Sujud tilawah, karena dilakukan setelah membaca ayat sajdah',
+          'Sujud rukun salat yang wajib dilakukan pada setiap rakaat'
+        ],
+        kunci: 2,
+        pembahasan: 'Jawaban: C. QS. As-Sajdah ayat 15 adalah salah satu ayat sajdah. Sujud yang dilakukan karena membaca atau mendengar ayat sajdah disebut sujud tilawah, dan hukumnya sunah, baik di dalam maupun di luar salat. Sujud syukur terkait nikmat (A), sujud sahwi terkait lupa dalam salat (B), dan sujud rukun salat dilakukan dua kali setelah iktidal (D).',
+        pedomanPenskoran: 'Jawaban benar (C) = skor 3; Jawaban salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 8,
+        bentuk: 'Pilihan Ganda',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Mengaplikasi',
+        subkompetensi: 'Memuliakan Allah Swt. dengan Sujud kepada-Nya — Menjelaskan kondisi, waktu, dan bacaan sujud sahwi sesuai tuntunan Islam.',
+        indikator: 'Disajikan ilustrasi seseorang yang lupa tasyahud awal, siswa dapat menentukan tindakan dan bacaan sujud yang tepat.',
+        kode: 'PAI-08',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">KONDISI, WAKTU, DAN BACAAN SUJUD SAHWI SESUAI TUNTUNAN ISLAM</div><p>Ahmad melaksanakan salat Zuhur sendirian. Setelah sujud kedua pada rakaat kedua, ia langsung berdiri ke rakaat ketiga karena lupa duduk tasyahud awal. Ahmad baru menyadarinya ketika sudah berdiri sempurna.</p>`,
+        pertanyaan: 'Tindakan yang tepat dilakukan Ahmad beserta bacaan sujudnya adalah',
+        opsi: [
+          `Membatalkan salat lalu mengulanginya dari awal; membaca "Subhana rabbiyal a'la"`,
+          `Melanjutkan salat, lalu sujud sahwi dua kali sebelum salam; membaca "Subhana man la yanamu wa la yashu"`,
+          `Kembali duduk tasyahud awal, lalu sujud tilawah; membaca "Sajada wajhiya lilladzi khalaqahu"`,
+          `Melanjutkan salat, lalu sujud syukur setelah salam; membaca "Alhamdulillah"`
+        ],
+        kunci: 1,
+        pembahasan: 'Jawaban: B. Tasyahud awal termasuk sunah salat yang dianjurkan diganti dengan sujud sahwi bila tertinggal. Karena Ahmad sudah berdiri sempurna, ia tidak perlu kembali duduk, tetapi melanjutkan salat dan melakukan sujud sahwi dua kali sebelum salam. Bacaannya "Subhana man la yanamu wa la yashu" (Mahasuci Allah yang tidak tidur dan tidak lupa). Opsi A berlebihan karena salat tidak batal, opsi C dan D menggunakan jenis sujud yang tidak sesuai.',
+        pedomanPenskoran: 'Jawaban benar (B) = skor 3; Jawaban salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 9,
+        bentuk: 'Pilihan Ganda',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Memahami',
+        subkompetensi: 'Sejarah dan Peradaban Bani Umayyah di Damaskus — Menjelaskan sejarah berdirinya Daulah Bani Umayyah di Damaskus.',
+        indikator: 'Disajikan deskripsi seorang tokoh pada masa awal berdirinya Bani Umayyah, siswa dapat menentukan nama tokoh pendiri Daulah Bani Umayyah.',
+        kode: 'PAI-09',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">SEJARAH BERDIRINYA DAULAH BANI UMAYYAH DI DAMASKUS</div><p>Seorang tokoh pernah menjabat sebagai gubernur Syam selama kurang lebih dua puluh tahun pada masa Khalifah Umar bin Khattab dan Usman bin Affan. Pada tahun 41 H/661 M, ia menerima penyerahan kekuasaan dari Hasan bin Ali demi mencegah pertumpahan darah. Peristiwa itu dikenal dengan 'Amul Jama'ah (tahun persatuan). Ia kemudian menjadikan Damaskus sebagai pusat pemerintahan.</p>`,
+        pertanyaan: 'Tokoh pendiri Daulah Bani Umayyah yang dimaksud dalam teks tersebut adalah',
+        opsi: [
+          'Abdul Malik bin Marwan',
+          'Umar bin Abdul Aziz',
+          'Marwan bin Muhammad',
+          'Muawiyah bin Abu Sufyan'
+        ],
+        kunci: 3,
+        pembahasan: "Jawaban: D. Muawiyah bin Abu Sufyan adalah gubernur Syam yang menerima penyerahan kekuasaan dari Hasan bin Ali pada tahun 41 H/661 M ('Amul Jama'ah) dan mendirikan Daulah Bani Umayyah dengan ibu kota Damaskus. Abdul Malik bin Marwan dan Umar bin Abdul Aziz adalah khalifah sesudahnya, sedangkan Marwan bin Muhammad adalah khalifah terakhir Bani Umayyah.",
+        pedomanPenskoran: 'Jawaban benar (D) = skor 3; Jawaban salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 10,
+        bentuk: 'Pilihan Ganda',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Memahami',
+        subkompetensi: 'Sejarah dan Peradaban Bani Umayyah di Damaskus — Mengidentifikasi kemajuan peradaban Islam pada masa Khalifah Abdul Malik bin Marwan.',
+        indikator: 'Disajikan teks tentang kondisi pemerintahan sebelum reformasi Abdul Malik bin Marwan, siswa dapat menentukan dua kebijakan yang dilakukan khalifah untuk mengatasinya.',
+        kode: 'PAI-10',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">KEMAJUAN PERADABAN ISLAM PADA MASA KHALIFAH ABDUL MALIK BIN MARWAN.</div><p>Pada awal pemerintahan Bani Umayyah, administrasi di wilayah bekas kekuasaan Persia dan Romawi masih menggunakan bahasa Persia dan Yunani. Transaksi jual beli pun masih memakai mata uang Romawi dan Persia. Kondisi ini menyulitkan pengaturan pemerintahan dan menunjukkan negara belum mandiri. Khalifah Abdul Malik bin Marwan (685-705 M) kemudian melakukan pembaruan besar dalam bidang administrasi dan ekonomi.</p>`,
+        pertanyaan: 'Dua kebijakan Khalifah Abdul Malik bin Marwan untuk mengatasi masalah tersebut adalah',
+        opsi: [
+          'Menjadikan bahasa Arab sebagai bahasa resmi administrasi dan mencetak mata uang dinar dan dirham sendiri',
+          'Mendirikan Baitul Hikmah dan menerjemahkan buku-buku Yunani ke dalam bahasa Arab',
+          'Membangun Masjid Nabawi untuk pertama kalinya dan menetapkan kalender Hijriah',
+          "Membukukan Al-Qur'an dalam satu mushaf dan memindahkan ibu kota ke Baghdad"
+        ],
+        kunci: 0,
+        pembahasan: 'Jawaban: A. Untuk mengatasi ketergantungan pada bahasa dan mata uang asing, Abdul Malik bin Marwan menetapkan bahasa Arab sebagai bahasa resmi administrasi dan mencetak mata uang dinar dan dirham sendiri. Opsi B adalah kemajuan masa Abbasiyah, opsi C terjadi pada masa Nabi dan Khalifah Umar bin Khattab, sedangkan opsi D menggabungkan peristiwa masa Usman bin Affan dan masa Abbasiyah.',
+        pedomanPenskoran: 'Jawaban benar (A) = skor 3; Jawaban salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 11,
+        bentuk: 'Pilihan Ganda Kompleks - Kategori',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: "Al-Qur'an dan Hadis Petunjuk Hidup — Menghubungkan kandungan QS. An-Nisa ayat 59 dan QS. An-Nahl ayat 64 serta membacanya sesuai kaidah tajwid.",
+        indikator: 'Disajikan lafaz dan terjemahan QS. An-Nahl ayat 64, siswa dapat menentukan benar atau salah pernyataan yang menghubungkan kandungan QS. An-Nisa ayat 59 dan QS. An-Nahl ayat 64.',
+        kode: 'PAI-11',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">QS. AN-NAHL AYAT 64</div><p>Perhatikan QS. An-Nahl ayat 64 berikut!</p><div class="arabic-text text-slate-900 my-3 bg-white p-3 rounded-lg border border-slate-200">وَمَا اَنْزَلْنَا عَلَيْكَ الْكِتَبَ إِلَّا لِتُبَيِّنَ لَهُمُ الَّذِي اخْتَلَفُوْا فِيْهِ وَهُدًى وَرَحْمَةً لِّقَوْمٍ يُؤْمِنُوْنَ</div><p>Artinya: "Kami tidak menurunkan Kitab (Al-Qur'an) ini kepadamu (Nabi Muhammad), kecuali agar engkau menjelaskan kepada mereka apa yang mereka perselisihkan itu serta menjadi petunjuk dan rahmat bagi kaum yang beriman."</p><p class="mt-2">QS. An-Nisa ayat 59 memerintahkan agar perselisihan dikembalikan kepada Allah (Al-Qur'an) dan Rasul (sunah).</p>`,
+        pertanyaan: 'Tentukanlah apakah setiap pernyataan berikut Benar atau Salah!',
+        kategoriHeaders: ['PERNYATAAN / OBJEK', 'Benar', 'Salah'],
+        pernyataan: [
+          "Perintah mengembalikan perselisihan kepada Allah dan Rasul dalam QS. An-Nisa ayat 59 sejalan dengan fungsi Al-Qur'an sebagai penjelas perselisihan dalam QS. An-Nahl ayat 64.",
+          "Ketaatan kepada ululamri bersifat mutlak meskipun perintahnya bertentangan dengan Al-Qur'an dan hadis",
+          `Lafaz <span class="arabic-inline">وَهُدًى وَرَحْمَةً</span> dibaca dengan dengung karena tanwin bertemu huruf wau (idgham bighunnah).`
+        ],
+        kunci: ['Benar', 'Salah', 'Benar'],
+        pembahasan: "1. Benar - Al-Qur'an diturunkan untuk menjelaskan apa yang diperselisihkan, sehingga saat berselisih kita wajib merujuk kepadanya.<br>2. Salah - Ketaatan kepada ululamri terikat pada ketaatan kepada Allah dan Rasul; tidak ada ketaatan dalam bermaksiat kepada Allah.<br>3. Benar - Tanwin bertemu huruf wau (huruf idgham bighunnah) sehingga dibaca melebur dengan dengung.",
+        pedomanPenskoran: 'Setiap pernyataan (3 pernyataan) yang dinilai dengan tepat (Benar/Salah sesuai kunci) = skor 1; Setiap pernyataan yang dinilai salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 12,
+        bentuk: 'Pilihan Ganda Kompleks - Kategori',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: "Al-Qur'an dan Hadis Petunjuk Hidup — Mengevaluasi sikap dan pendapat tentang kedudukan Al-Qur'an dan hadis sebagai pedoman hidup.",
+        indikator: 'Disajikan studi kasus perbedaan pendapat dalam diskusi kelompok, siswa dapat mengevaluasi ketepatan setiap pernyataan berdasarkan kandungan QS. An-Nisa ayat 59 dan kedudukan hadis.',
+        kode: 'PAI-12',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">SIKAP DAN PENDAPAT TENTANG KEDUDUKAN AL-QUR'AN DAN HADIS SEBAGAI PEDOMAN HIDUP.</div><p>Dalam diskusi kelompok PAI, Fajar berpendapat bahwa umat Islam cukup berpegang pada Al-Qur'an saja karena hadis hanyalah catatan sejarah kehidupan Nabi. Laila menolak mematuhi tata tertib sekolah tentang berpakaian sopan dan menutup aurat dengan alasan aturan itu buatan manusia. Aisyah kemudian mengusulkan agar kelompok merujuk pada QS. An-Nisa ayat 59 dan menanyakannya kepada guru PAI.</p>`,
+        pertanyaan: 'Evaluasilah setiap pernyataan berikut, lalu tentukan Benar atau Salah!',
+        kategoriHeaders: ['PERNYATAAN / OBJEK', 'Benar', 'Salah'],
+        pernyataan: [
+          "Pendapat Fajar dapat dibenarkan karena Al-Qur'an sudah lengkap sehingga hadis tidak diperlukan.",
+          'Mematuhi tata tertib sekolah yang baik, seperti berpakaian sopan dan menutup aurat, termasuk bentuk menaati ululamri selama tidak bertentangan dengan syariat.',
+          "Usulan Aisyah untuk merujuk Al-Qur'an dan bertanya kepada guru merupakan sikap yang sesuai dengan perintah QS. An-Nisa ayat 59 dalam menyelesaikan perbedaan pendapat."
+        ],
+        kunci: ['Salah', 'Benar', 'Benar'],
+        pembahasan: "1. Salah - Banyak ajaran Al-Qur'an bersifat global (misalnya salat dan zakat) dan baru dapat dilaksanakan dengan penjelasan hadis. Menolak hadis berarti menolak perintah taat kepada Rasul.<br>2. Benar - Pihak sekolah termasuk pemegang wewenang (ululamri) dalam lingkupnya; aturannya wajib ditaati selama sejalan dengan syariat.<br>3. Benar - Ayat tersebut memerintahkan agar perselisihan dikembalikan kepada Allah dan Rasul, yaitu melalui Al-Qur'an, hadis, dan penjelasan orang yang berilmu.",
+        pedomanPenskoran: 'Setiap pernyataan (3 pernyataan) yang dinilai dengan tepat (Benar/Salah sesuai kunci) = skor 1; Setiap pernyataan yang dinilai salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 13,
+        bentuk: 'Pilihan Ganda Kompleks - Kategori',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: "Mengenal Asmaul Husna dan Implementasinya dalam Kehidupan — Menganalisis sikap yang mencerminkan Asmaul Husna Al-'Alim, Al-Khabir, As-Sami', dan Al-Bashir.",
+        indikator: 'Disajikan catatan perilaku beberapa siswa, siswa dapat menentukan benar atau salah hubungan antara perilaku tersebut dengan Asmaul Husna yang diteladani.',
+        kode: 'PAI-13',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">SIKAP YANG MENCERMINKAN ASMAUL HUSNA AL-'ALIM, AL-KHABIR, AS-SAMI', DAN AL-BASHIR</div><p>Berikut catatan kegiatan beberapa siswa dalam satu pekan:</p><ul class="list-disc pl-5 mt-2 space-y-1"><li>Hana rajin membaca di perpustakaan dan mengikuti olimpiade sains untuk menambah ilmu.</li><li>Bima teliti memeriksa kembali laporan keuangan kelas sebelum diserahkan kepada wali kelas.</li><li>Dodi menggunakan matanya untuk membaca Al-Qur'an dan menghindari tontonan yang tidak pantas.</li></ul>`,
+        pertanyaan: 'Tentukanlah apakah setiap pernyataan berikut Benar atau Salah!',
+        kategoriHeaders: ['PERNYATAAN / OBJEK', 'Benar', 'Salah'],
+        pernyataan: [
+          "Sikap Hana mencerminkan keteladanan terhadap Asmaul Husna Al-'Alim.",
+          "Sikap Bima mencerminkan keteladanan terhadap Asmaul Husna As-Sami'",
+          'Sikap Dodi mencerminkan keteladanan terhadap Asmaul Husna Al-Khabir'
+        ],
+        kunci: ['Benar', 'Salah', 'Salah'],
+        pembahasan: "1. Benar - Semangat menuntut dan mengembangkan ilmu meneladani Al-'Alim (Maha Mengetahui).<br>2. Salah - Ketelitian Bima meneladani Al-Khabir (Maha Teliti), bukan As-Sami'.<br>3. Salah - Menggunakan penglihatan untuk kebaikan meneladani Al-Bashir (Maha Melihat), bukan Al-Khabir.",
+        pedomanPenskoran: 'Setiap pernyataan (3 pernyataan) yang dinilai dengan tepat (Benar/Salah sesuai kunci) = skor 1; Setiap pernyataan yang dinilai salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 14,
+        bentuk: 'Pilihan Ganda Kompleks - Kategori',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: "Mengenal Asmaul Husna dan Implementasinya dalam Kehidupan — Mengevaluasi sikap dan pandangan berdasarkan nilai-nilai Asmaul Husna Al-'Alim, Al-Khabir, As-Sami', dan Al-Bashir.",
+        indikator: 'Disajikan studi kasus pemasangan CCTV di sekolah, siswa dapat mengevaluasi ketepatan setiap pernyataan berdasarkan pemahaman tentang Asmaul Husna.',
+        kode: 'PAI-14',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">SIKAP DAN PANDANGAN BERDASARKAN NILAI-NILAI ASMAUL HUSNA AL-'ALIM, AL-KHABIR, AS-SAMI', DAN AL-BASHIR</div><p>Sekolah memasang CCTV di setiap kelas. Kepala sekolah berpesan bahwa kamera hanya dapat merekam yang tampak dan bisa rusak, sedangkan pengawasan Allah tidak pernah berhenti dan menjangkau isi hati. Setelah itu, sebagian siswa tertib hanya ketika berada di depan kamera, tetapi berbuat curang di sudut yang tidak terekam.</p>`,
+        pertanyaan: 'Evaluasilah setiap pernyataan berikut, lalu tentukan Benar atau Salah!',
+        kategoriHeaders: ['PERNYATAAN / OBJEK', 'Benar', 'Salah'],
+        pernyataan: [
+          'Pengawasan Allah sama terbatasnya dengan CCTV sehingga perbuatan di sudut yang tidak terekam tidak diketahui-Nya.',
+          'Siswa yang tertib hanya di depan kamera belum menghayati makna Al-Bashir karena lebih takut kepada kamera daripada pengawasan Allah.',
+          'Keyakinan bahwa Allah Al-Khabir mengetahui niat dan isi hati mendorong seseorang untuk ikhlas dalam beramal, bukan sekadar ingin dilihat orang.'
+        ],
+        kunci: ['Salah', 'Benar', 'Benar'],
+        pembahasan: "1. Salah - Allah Al-Bashir dan Al-'Alim; penglihatan dan pengetahuan-Nya meliputi segala sesuatu tanpa batas.<br>2. Benar - Orang yang meyakini Al-Bashir akan berperilaku baik di mana pun, baik terekam kamera maupun tidak.<br>3. Benar - Al-Khabir mengetahui hal yang paling tersembunyi, termasuk niat, sehingga mendorong keikhlasan.",
+        pedomanPenskoran: 'Setiap pernyataan (3 pernyataan) yang dinilai dengan tepat (Benar/Salah sesuai kunci) = skor 1; Setiap pernyataan yang dinilai salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 15,
+        bentuk: 'Pilihan Ganda Kompleks - Kategori',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: 'Salat dan Zikir sebagai Jalan Ketakwaan — Menganalisis pelajaran berharga dari salat dan zikir dalam kehidupan sehari-hari.',
+        indikator: 'Disajikan kisah seorang pedagang yang menjaga salat dan zikir, siswa dapat menentukan benar atau salah pernyataan tentang pelajaran berharga dari salat dan zikir.',
+        kode: 'PAI-15',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">PELAJARAN BERHARGA DARI SALAT DAN ZIKIR</div><p>Pak Hasan, seorang pedagang di pasar, selalu menutup tokonya sejenak ketika azan berkumandang untuk salat berjamaah di musala. Menurutnya, salat melatih disiplin waktu, menjaga kebersihan melalui wudu, dan mempererat kebersamaan. Selama berdagang, ia membiasakan lisannya berzikir sehingga hatinya tenang dan ia tidak tergoda mengurangi timbangan.</p>`,
+        pertanyaan: 'Tentukanlah apakah setiap pernyataan berikut Benar atau Salah!',
+        kategoriHeaders: ['PERNYATAAN / OBJEK', 'Benar', 'Salah'],
+        pernyataan: [
+          'Kebiasaan Pak Hasan menunjukkan bahwa salat melatih kedisiplinan dan menghargai waktu.',
+          'Zikir yang dilakukan Pak Hasan di pasar tidak bernilai ibadah karena zikir hanya sah dilakukan di masjid.',
+          'Ketenangan hati dan kejujuran Pak Hasan dalam berdagang merupakan buah dari zikir yang membuatnya merasa selalu diawasi Allah.'
+        ],
+        kunci: ['Benar', 'Salah', 'Benar'],
+        pembahasan: '1. Benar - Salat memiliki waktu yang telah ditentukan sehingga melatih disiplin dan menghargai waktu.<br>2. Salah - Zikir dapat dilakukan kapan pun dan di mana pun, termasuk ketika bekerja.<br>3. Benar - Zikir menenangkan hati dan menumbuhkan kesadaran akan pengawasan Allah sehingga mencegah perbuatan curang.',
+        pedomanPenskoran: 'Setiap pernyataan (3 pernyataan) yang dinilai dengan tepat (Benar/Salah sesuai kunci) = skor 1; Setiap pernyataan yang dinilai salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 16,
+        bentuk: 'Pilihan Ganda Kompleks - Kategori',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: "Salat dan Zikir sebagai Jalan Ketakwaan — Mengevaluasi program pembiasaan salat dan zikir berdasarkan QS. Al-'Ankabut ayat 45 dan QS. Al-Ahzab ayat 41-42.",
+        indikator: 'Disajikan rancangan program pembiasaan ibadah oleh OSIS, siswa dapat mengevaluasi ketepatan setiap pernyataan tentang program tersebut.',
+        kode: 'PAI-16',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">PROGRAM PEMBIASAAN SALAT DAN ZIKIR</div><p>OSIS merancang program "Sahabat Salat" dengan beberapa usulan:</p><ul class="mt-2 space-y-1 pl-2"><li>(a) Salat Zuhur berjamaah setiap hari dengan petugas azan dan imam yang bergiliran.</li><li>(b) Aplikasi pengingat waktu salat serta zikir pagi dan petang.</li><li>(c) Siswa boleh meninggalkan salat Asar jika sedang mengikuti les tambahan.</li></ul>`,
+        pertanyaan: 'Evaluasilah setiap pernyataan berikut, lalu tentukan Benar atau Salah!',
+        kategoriHeaders: ['PERNYATAAN / OBJEK', 'Benar', 'Salah'],
+        pernyataan: [
+          'Petugas azan dan imam bergiliran melatih tanggung jawab sekaligus membiasakan salat secara istiqamah.',
+          'Usulan meninggalkan salat Asar karena les tambahan dapat dibenarkan karena menuntut ilmu juga termasuk ibadah.',
+          'Aplikasi pengingat zikir pagi dan petang selaras dengan perintah QS. Al-Ahzab ayat 41-42.'
+        ],
+        kunci: ['Benar', 'Salah', 'Benar'],
+        pembahasan: '1. Benar - Program bergilir melibatkan semua siswa sehingga membentuk kebiasaan dan tanggung jawab.<br>2. Salah - Salat fardu tidak boleh ditinggalkan; jadwal les seharusnya disesuaikan agar salat tetap dikerjakan pada waktunya.<br>3. Benar - Ayat tersebut memerintahkan berzikir sebanyak-banyaknya serta bertasbih pada waktu pagi dan petang.',
+        pedomanPenskoran: 'Setiap pernyataan (3 pernyataan) yang dinilai dengan tepat (Benar/Salah sesuai kunci) = skor 1; Setiap pernyataan yang dinilai salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 17,
+        bentuk: 'Pilihan Ganda Kompleks - Kategori',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: 'Memuliakan Allah Swt. dengan Sujud kepada-Nya — Menghubungkan kondisi atau waktu pelaksanaan sujud dengan jenis sujud sesuai tuntunan Islam.',
+        indikator: 'Disajikan beberapa peristiwa yang berkaitan dengan sujud, siswa dapat menentukan benar atau salah ketepatan pelaksanaan sujud dalam peristiwa tersebut.',
+        kode: 'PAI-17',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">KONDISI ATAU WAKTU PELAKSANAAN SUJUD DENGAN JENIS SUJUD SESUAI TUNTUNAN ISLAM.</div><p>Dalam satu pekan, beberapa siswa mencatat pengalaman ibadah mereka:</p><ul class="list-disc pl-5 mt-2 space-y-1"><li>Salsa membaca QS. Al-'Alaq ayat 19 (ayat sajdah) di luar salat.</li><li>Rizal ragu apakah salat Asarnya sudah tiga atau empat rakaat.</li><li>Ikhsan mendapat kabar kakaknya sembuh dari sakit parah</li></ul>`,
+        pertanyaan: 'Tentukanlah apakah setiap pernyataan berikut Benar atau Salah!',
+        kategoriHeaders: ['PERNYATAAN / OBJEK', 'Benar', 'Salah'],
+        pernyataan: [
+          'Setelah membaca ayat tersebut, Salsa sebaiknya melakukan sujud sahwi.',
+          'Rizal mengambil jumlah rakaat yang lebih sedikit (tiga), menambah satu rakaat, lalu sujud sahwi sebelum salam.',
+          'Ikhsan melakukan sujud syukur sebagai ungkapan terima kasih kepada Allah atas kesembuhan kakaknya.'
+        ],
+        kunci: ['Salah', 'Benar', 'Benar'],
+        pembahasan: '1. Salah - Sujud karena membaca ayat sajdah adalah sujud tilawah, bukan sujud sahwi.<br>2. Benar - Sesuai hadis, orang yang ragu berpegang pada yang yakin (jumlah lebih sedikit), lalu sujud sahwi dua kali sebelum salam.<br>3. Benar - Sujud syukur disunahkan ketika memperoleh nikmat atau terhindar dari musibah.',
+        pedomanPenskoran: 'Setiap pernyataan (3 pernyataan) yang dinilai dengan tepat (Benar/Salah sesuai kunci) = skor 1; Setiap pernyataan yang dinilai salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 18,
+        bentuk: 'Pilihan Ganda Kompleks - Kategori',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: 'Memuliakan Allah Swt. dengan Sujud kepada-Nya — Mengevaluasi sikap yang mencerminkan hikmah sujud syukur dalam kehidupan sehari-hari.',
+        indikator: 'Disajikan studi kasus perayaan kemenangan tim futsal sekolah, siswa dapat mengevaluasi ketepatan setiap pernyataan berdasarkan hikmah sujud syukur.',
+        kode: 'PAI-18',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">SIKAP YANG MENCERMINKAN HIKMAH SUJUD SYUKUR</div><p>Tim futsal SMP Al Madinah berhasil menjuarai turnamen tingkat provinsi. Begitu peluit akhir dibunyikan, seluruh pemain bersujud di lapangan. Namun, setelah itu kapten tim mengunggah video yang mengejek tim lawan di media sosial. Sementara itu, Umar, salah satu pemain, menyalami pemain lawan dan menyisihkan sebagian uang hadiahnya untuk kas masjid sekolah.</p>`,
+        pertanyaan: 'Evaluasilah setiap pernyataan berikut, lalu tentukan Benar atau Salah!',
+        kategoriHeaders: ['PERNYATAAN / OBJEK', 'Benar', 'Salah'],
+        pernyataan: [
+          'Sikap kapten yang mengejek lawan bertentangan dengan hikmah sujud syukur, yaitu menumbuhkan kerendahan hati dan menjauhkan dari kesombongan.',
+          'Sujud syukur sudah cukup sebagai wujud syukur sehingga perilaku setelahnya tidak perlu diperhatikan.',
+          'Tindakan Umar menunjukkan bahwa syukur diwujudkan pula dengan sikap sportif dan berbagi nikmat kepada orang lain.'
+        ],
+        kunci: ['Benar', 'Salah', 'Benar'],
+        pembahasan: '1. Benar - Sujud syukur menyadarkan bahwa keberhasilan berasal dari Allah sehingga tidak pantas menyombongkan diri.<br>2. Salah - Syukur yang sempurna diwujudkan dengan hati, lisan, dan perbuatan; perilaku buruk setelah sujud menodai makna syukur.<br>3. Benar - Menghormati lawan dan bersedekah merupakan syukur dengan perbuatan.',
+        pedomanPenskoran: 'Setiap pernyataan (3 pernyataan) yang dinilai dengan tepat (Benar/Salah sesuai kunci) = skor 1; Setiap pernyataan yang dinilai salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 19,
+        bentuk: 'Pilihan Ganda Kompleks - Kategori',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: 'Sejarah dan Peradaban Bani Umayyah di Damaskus — Menghubungkan keteladanan Khalifah Umar bin Abdul Aziz dengan nilai-nilai Islami dalam kehidupan pelajar.',
+        indikator: 'Disajikan kisah keteladanan Umar bin Abdul Aziz, siswa dapat menentukan benar atau salah pernyataan tentang nilai-nilai yang dapat diteladani.',
+        kode: 'PAI-19',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">KETELADANAN KHALIFAH UMAR BIN ABDUL AZIZ</div><p>Khalifah Umar bin Abdul Aziz dikenal adil, sederhana, dan amanah. Dikisahkan, ketika seseorang datang untuk membicarakan urusan pribadi, beliau memadamkan lampu yang minyaknya dibiayai negara dan menggantinya dengan lampu milik pribadi. Pada masa pemerintahannya yang singkat, kesejahteraan rakyat meningkat hingga petugas zakat kesulitan menemukan orang yang berhak menerima zakat.</p>`,
+        pertanyaan: 'Tentukanlah apakah setiap pernyataan berikut Benar atau Salah!',
+        kategoriHeaders: ['PERNYATAAN / OBJEK', 'Benar', 'Salah'],
+        pernyataan: [
+          'Menggunakan komputer laboratorium sekolah untuk bermain gim pribadi saat jam pelajaran tidak bertentangan dengan keteladanan Umar bin Abdul Aziz.',
+          'Kesederhanaan Umar bin Abdul Aziz menunjukkan bahwa pemimpin muslim harus hidup miskin dan tidak perlu bekerja keras membangun negara.',
+          'Meningkatnya kesejahteraan rakyat pada masa Umar bin Abdul Aziz menunjukkan bahwa keadilan pemimpin membawa dampak besar bagi masyarakat.'
+        ],
+        kunci: ['Salah', 'Salah', 'Benar'],
+        pembahasan: '1. Salah - Fasilitas sekolah harus digunakan sesuai peruntukannya; memakainya untuk kepentingan pribadi bertentangan dengan sikap amanah.<br>2. Salah - Sederhana berarti tidak berlebihan, bukan malas atau menolak kemajuan; beliau justru bekerja keras menyejahterakan rakyat.<br>3. Benar - Kepemimpinan yang adil dan amanah melahirkan pemerataan kesejahteraan.',
+        pedomanPenskoran: 'Setiap pernyataan (3 pernyataan) yang dinilai dengan tepat (Benar/Salah sesuai kunci) = skor 1; Setiap pernyataan yang dinilai salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 20,
+        bentuk: 'Pilihan Ganda Kompleks - Kategori',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: 'Sejarah dan Peradaban Bani Umayyah di Damaskus — Mengevaluasi penerapan nilai-nilai Islami dari sejarah kejayaan dan kemunduran Bani Umayyah dalam kehidupan masa kini.',
+        indikator: 'Disajikan teks penyebab kemunduran Bani Umayyah dan studi kasus organisasi sekolah, siswa dapat mengevaluasi ketepatan setiap pernyataan tentang pengambilan nilai dari sejarah.',
+        kode: 'PAI-20',
+        skorMaks: 3,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">PENERAPAN NILAI-NILAI ISLAMI DARI SEJARAH KEJAYAAN DAN KEMUNDURAN BANI UMAYYAH</div><p>Bani Umayyah berjaya berkat persatuan, kepemimpinan yang kuat, dan semangat membangun. Namun, kekuasaannya melemah karena perebutan kekuasaan di keluarga istana, gaya hidup mewah sebagian khalifah, dan pertentangan antargolongan, hingga runtuh pada 750 M.</p><p class="mt-2">Di sebuah sekolah, pengurus OSIS terpecah karena berebut jabatan ketua. Selain itu, sebagian pengurus menggunakan dana kegiatan untuk makan-makan bersama.</p>`,
+        pertanyaan: 'Evaluasilah setiap pernyataan berikut, lalu tentukan Benar atau Salah!',
+        kategoriHeaders: ['PERNYATAAN / OBJEK', 'Benar', 'Salah'],
+        pernyataan: [
+          'Penggunaan dana kegiatan untuk makan-makan pengurus dapat dibenarkan karena sebagian khalifah Bani Umayyah juga hidup mewah.',
+          'Perpecahan pengurus OSIS akibat berebut jabatan mirip dengan salah satu penyebab melemahnya Bani Umayyah, sehingga perlu diselesaikan dengan musyawarah.',
+          'Mempelajari sejarah Bani Umayyah cukup untuk mengetahui kejayaannya, sedangkan sebab-sebab keruntuhannya tidak perlu dijadikan pelajaran.'
+        ],
+        kunci: ['Salah', 'Benar', 'Salah'],
+        pembahasan: '1. Salah - Gaya hidup mewah justru penyebab kemunduran; sejarah dijadikan pelajaran, bukan pembenaran.<br>2. Benar - Perebutan kekuasaan melemahkan Bani Umayyah; musyawarah dan persatuan adalah solusi yang diajarkan Islam.<br>3. Salah - Kejayaan dan keruntuhan sama-sama mengandung ibrah; sebab keruntuhan perlu dipelajari agar tidak terulang.',
+        pedomanPenskoran: 'Setiap pernyataan (3 pernyataan) yang dinilai dengan tepat (Benar/Salah sesuai kunci) = skor 1; Setiap pernyataan yang dinilai salah / kosong = skor 0. Skor maksimal soal nomor ini: 3.'
+      },
+      {
+        no: 21,
+        bentuk: 'Pilihan Ganda Kompleks - MCMA',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: "Al-Qur'an dan Hadis Petunjuk Hidup — Menganalisis posisi dan fungsi hadis terhadap Al-Qur'an.",
+        indikator: "Disajikan kutipan perintah salat dalam Al-Qur'an dan hadis Nabi, siswa dapat menganalisis hubungan fungsi hadis terhadap Al-Qur'an.",
+        kode: 'PAI-21',
+        skorMaks: 4,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">POSISI DAN FUNGSI HADIS TERHADAP AL-QUR'AN.</div><p>Dalam QS. Al-Baqarah ayat 43, Allah Swt. memerintahkan, "Tegakkanlah salat, tunaikanlah zakat, dan rukuklah beserta orang-orang yang rukuk." Ayat ini tidak menjelaskan jumlah rakaat, bacaan, maupun gerakan salat secara rinci.</p><p class="mt-2">Rasulullah saw. kemudian bersabda, "Salatlah kalian sebagaimana kalian melihat aku salat." (HR. Bukhari). Para sahabat lalu mencontoh tata cara salat langsung dari Nabi.</p>`,
+        pertanyaan: 'Berdasarkan ayat dan hadis tersebut, pernyataan yang tepat adalah (jawaban yang benar lebih dari satu)',
+        opsi: [
+          "Hadis tersebut berfungsi sebagai bayan tafsir, yaitu merinci perintah salat yang dalam Al-Qur'an masih bersifat global",
+          "Hadis tersebut menetapkan hukum baru yang sama sekali tidak disebutkan dalam Al-Qur'an",
+          'Tanpa penjelasan hadis, umat Islam akan kesulitan mengetahui tata cara salat secara rinci',
+          "Kedudukan hadis lebih tinggi daripada Al-Qur'an karena penjelasan hadis lebih rinci"
+        ],
+        kunci: [0, 2],
+        pembahasan: "Jawaban: A, C. Perintah salat dalam Al-Qur'an bersifat global (mujmal), lalu hadis menjelaskan rinciannya sehingga hadis berfungsi sebagai bayan tafsir (A). Hal ini menunjukkan hadis tidak dapat dipisahkan dari Al-Qur'an dan berkedudukan sebagai sumber hukum kedua (C). Opsi B keliru karena perintah salat sudah ada dalam Al-Qur'an (bukan bayan tasyri'). Opsi D keliru karena Al-Qur'an tetap sumber hukum pertama dan utama.",
+        pedomanPenskoran: 'Memilih tepat dua jawaban benar (A, C) = skor 4; Memilih hanya satu jawaban benar tanpa jawaban salah = skor 2; Memilih jawaban salah (meskipun disertai jawaban benar), memilih lebih dari dua jawaban, atau kosong = skor 0. Skor maksimal soal nomor ini: 4.'
+      },
+      {
+        no: 22,
+        bentuk: 'Pilihan Ganda Kompleks - MCMA',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Mengaplikasi',
+        subkompetensi: "Al-Qur'an dan Hadis Petunjuk Hidup — Menunjukkan perilaku semangat mendalami Al-Qur'an dan hadis dalam kehidupan sehari-hari.",
+        indikator: "Disajikan studi kasus kebiasaan seorang siswa dalam berinteraksi dengan Al-Qur'an dan hadis, siswa dapat menentukan tindakan yang mencerminkan semangat mendalami Al-Qur'an dan hadis.",
+        kode: 'PAI-22',
+        skorMaks: 4,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">PERILAKU SEMANGAT MENDALAMI AL-QUR'AN DAN HADIS DALAM KEHIDUPAN SEHARI-HARI.</div><p>Rasulullah saw. bersabda, "Sebaik-baik kalian adalah orang yang belajar Al-Qur'an dan mengajarkannya." (HR. Bukhari)</p><p class="mt-2">Rafi aktif di media sosial dan sering membagikan potongan "hadis" yang sedang viral tanpa memeriksa sumbernya. Ia juga jarang membaca Al-Qur'an kecuali pada bulan Ramadan. Setelah mendengar hadis di atas, Rafi bertekad untuk berubah.</p>`,
+        pertanyaan: "Tindakan yang tepat dilakukan Rafi sebagai wujud semangat mendalami Al-Qur'an dan hadis adalah (jawaban yang benar lebih dari satu)",
+        opsi: [
+          'Tetap membagikan setiap kutipan hadis yang viral karena niatnya untuk berdakwah',
+          'Menyusun jadwal tadarus harian setelah salat Magrib dan mengikuti kajian tafsir di sekolah',
+          "Cukup membaca terjemahan Al-Qur'an tanpa perlu belajar membaca teks Arabnya",
+          'Memeriksa sumber dan derajat hadis melalui guru atau kitab hadis tepercaya sebelum mengamalkan atau membagikannya'
+        ],
+        kunci: [1, 3],
+        pembahasan: "Jawaban: B, D. Semangat mendalami Al-Qur'an dan hadis tampak dari kebiasaan membaca dan mempelajari Al-Qur'an secara rutin (B) serta sikap hati-hati dengan memeriksa keabsahan hadis sebelum diamalkan atau disebarkan (D). Opsi A berisiko menyebarkan hadis palsu meskipun niatnya baik. Opsi C kurang tepat karena membaca Al-Qur'an dengan bahasa aslinya adalah ibadah dan dasar memahami Al-Qur'an.",
+        pedomanPenskoran: 'Memilih tepat dua jawaban benar (B, D) = skor 4; Memilih hanya satu jawaban benar tanpa jawaban salah = skor 2; Memilih jawaban salah (meskipun disertai jawaban benar), memilih lebih dari dua jawaban, atau kosong = skor 0. Skor maksimal soal nomor ini: 4.'
+      },
+      {
+        no: 23,
+        bentuk: 'Pilihan Ganda Kompleks - MCMA',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: "Mengenal Asmaul Husna dan Implementasinya dalam Kehidupan — Menganalisis penerapan nilai-nilai Asmaul Husna Al-'Alim dan Al-Khabir dalam kehidupan.",
+        indikator: "Disajikan studi kasus perilaku jujur saat ujian, siswa dapat menganalisis hubungan antara keimanan kepada Al-'Alim dan Al-Khabir dengan perilaku tersebut.",
+        kode: 'PAI-23',
+        skorMaks: 4,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">PENERAPAN NILAI-NILAI ASMAUL HUSNA AL-'ALIM DAN AL-KHABIR DALAM KEHIDUPAN.</div><p>Saat ujian berlangsung, pengawas keluar kelas sebentar. Beberapa teman Naufal segera membuka catatan dan saling bertukar jawaban. Naufal tetap mengerjakan soal sendiri meskipun beberapa jawabannya ragu. Ketika ditanya temannya, Naufal menjawab, "Pengawas memang tidak melihat, tetapi Allah Al-'Alim dan Al-Khabir. Dia mengetahui semuanya, bahkan yang terlintas di hati."</p>`,
+        pertanyaan: 'Pernyataan yang tepat terkait sikap Naufal adalah (jawaban yang benar lebih dari satu)',
+        opsi: [
+          'Naufal meyakini bahwa Allah Maha Mengetahui dan Maha Teliti sehingga kecurangan sekecil apa pun tetap diketahui Allah',
+          'Naufal bersikap jujur semata-mata karena khawatir pengawas kembali sewaktu-waktu',
+          "Iman kepada Al-'Alim dan Al-Khabir cukup diwujudkan dengan menghafal artinya tanpa perlu diamalkan",
+          "Sikap Naufal menunjukkan bahwa iman kepada Al-'Alim dan Al-Khabir melahirkan perilaku jujur meskipun tidak ada manusia yang melihat"
+        ],
+        kunci: [0, 3],
+        pembahasan: "Jawaban: A, D. Naufal jujur karena yakin Allah Maha Mengetahui (Al-'Alim) dan Maha Teliti (Al-Khabir), termasuk terhadap niat dan isi hati (A). Keyakinan ini melahirkan sikap jujur di mana pun, bahkan saat tidak diawasi manusia (D). Opsi B bertentangan dengan alasan yang diucapkan Naufal, sedangkan opsi C keliru karena iman kepada Asmaul Husna harus tampak dalam perilaku.",
+        pedomanPenskoran: 'Memilih tepat dua jawaban benar (A, D) = skor 4; Memilih hanya satu jawaban benar tanpa jawaban salah = skor 2; Memilih jawaban salah (meskipun disertai jawaban benar), memilih lebih dari dua jawaban, atau kosong = skor 0. Skor maksimal soal nomor ini: 4.'
+      },
+      {
+        no: 24,
+        bentuk: 'Pilihan Ganda Kompleks - MCMA',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Mengaplikasi',
+        subkompetensi: "Mengenal Asmaul Husna dan Implementasinya dalam Kehidupan — Menerapkan nilai-nilai Asmaul Husna As-Sami' dan Al-Bashir dalam bermedia sosial.",
+        indikator: "Disajikan studi kasus penggunaan akun anonim di media sosial, siswa dapat menentukan sikap yang mencerminkan keimanan kepada As-Sami' dan Al-Bashir.",
+        kode: 'PAI-24',
+        skorMaks: 4,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">NILAI-NILAI ASMAUL HUSNA AS-SAMI' DAN AL-BASHIR DALAM BERMEDIA SOSIAL</div><p>Salma kesal karena merasa disindir oleh unggahan temannya. Ia berniat membalas dengan komentar kasar menggunakan akun anonim agar tidak ketahuan. Sebelum menekan tombol kirim, Salma teringat pelajaran PAI bahwa Allah adalah As-Sami' (Maha Mendengar) dan Al-Bashir (Maha Melihat).</p>`,
+        pertanyaan: "Sikap yang tepat bagi Salma sebagai cerminan iman kepada As-Sami' dan Al-Bashir adalah (jawaban yang benar lebih dari satu)",
+        opsi: [
+          'Tetap mengirim komentar kasar karena identitasnya tidak diketahui siapa pun',
+          'Mengurungkan niatnya karena menyadari Allah Maha Melihat setiap ketikan dan unggahan, meskipun memakai akun anonim',
+          'Menjaga lisan dan tulisan serta menyelesaikan masalah dengan berbicara baik-baik kepada temannya',
+          'Meyakini bahwa Allah hanya mendengar ucapan yang dikeraskan, bukan tulisan di media sosial'
+        ],
+        kunci: [1, 2],
+        pembahasan: "Jawaban: B, C. Iman kepada Al-Bashir membuat seseorang sadar bahwa semua perbuatan, termasuk aktivitas di dunia maya, dilihat Allah (B). Iman kepada As-Sami' mendorong seseorang menjaga ucapan dan tulisan serta memilih cara yang baik dalam menyelesaikan masalah (C). Opsi A dan D menunjukkan anggapan keliru bahwa ada perbuatan yang luput dari pendengaran dan penglihatan Allah.",
+        pedomanPenskoran: 'Memilih tepat dua jawaban benar (B, C) = skor 4; Memilih hanya satu jawaban benar tanpa jawaban salah = skor 2; Memilih jawaban salah (meskipun disertai jawaban benar), memilih lebih dari dua jawaban, atau kosong = skor 0. Skor maksimal soal nomor ini: 4.'
+      },
+      {
+        no: 25,
+        bentuk: 'Pilihan Ganda Kompleks - MCMA',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: 'Salat dan Zikir sebagai Jalan Ketakwaan — Menganalisis hubungan antara salat dan pencegahan perbuatan keji dan mungkar.',
+        indikator: "Disajikan studi kasus siswa yang rajin salat tetapi masih berperilaku buruk, siswa dapat menganalisis penyebab dan hubungannya dengan kandungan QS. Al-'Ankabut ayat 45.",
+        kode: 'PAI-25',
+        skorMaks: 4,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">HUBUNGAN ANTARA SALAT DAN PENCEGAHAN PERBUATAN KEJI DAN MUNGKAR</div><p>Riko tidak pernah meninggalkan salat lima waktu. Namun, ia masih sering berkata kasar kepada teman dan beberapa kali ketahuan menyontek. Saat ditanya, Riko mengaku salatnya dikerjakan secepat mungkin agar segera bisa bermain gim dan ia tidak memahami arti bacaan salat. Padahal QS. Al-'Ankabut ayat 45 menyatakan bahwa salat mencegah perbuatan keji dan mungkar.</p>`,
+        pertanyaan: 'Analisis yang tepat terhadap kasus Riko adalah (jawaban yang benar lebih dari satu)',
+        opsi: [
+          "QS. Al-'Ankabut ayat 45 tidak berlaku bagi Riko karena ia masih remaja",
+          'Sebaiknya Riko meninggalkan salat terlebih dahulu sampai akhlaknya menjadi baik',
+          'Salat Riko belum berdampak pada akhlaknya karena dikerjakan tergesa-gesa, tidak khusyuk, dan tanpa menghayati bacaannya',
+          'Salat yang dikerjakan dengan benar dan khusyuk menumbuhkan kesadaran selalu diawasi Allah sehingga mendorong seseorang menjauhi perbuatan keji dan mungkar'
+        ],
+        kunci: [2, 3],
+        pembahasan: 'Jawaban: C, D. Salat dapat mencegah keburukan apabila dikerjakan dengan benar, khusyuk, dan dihayati maknanya. Salat Riko yang tergesa-gesa membuat fungsinya belum terasa (C). Salat yang khusyuk menumbuhkan kesadaran akan pengawasan Allah sehingga mendorong menjauhi maksiat (D). Opsi A keliru karena ayat berlaku bagi setiap muslim, dan opsi B keliru karena salat tetap wajib dan justru menjadi sarana memperbaiki diri.',
+        pedomanPenskoran: 'Memilih tepat dua jawaban benar (C, D) = skor 4; Memilih hanya satu jawaban benar tanpa jawaban salah = skor 2; Memilih jawaban salah (meskipun disertai jawaban benar), memilih lebih dari dua jawaban, atau kosong = skor 0. Skor maksimal soal nomor ini: 4.'
+      },
+      {
+        no: 26,
+        bentuk: 'Pilihan Ganda Kompleks - MCMA',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Mengaplikasi',
+        subkompetensi: 'Salat dan Zikir sebagai Jalan Ketakwaan — Menunjukkan upaya membiasakan salat dan zikir secara istiqamah.',
+        indikator: 'Disajikan studi kasus semangat ibadah yang tidak bertahan lama, siswa dapat menentukan upaya yang tepat untuk membiasakan salat dan zikir secara istiqamah.',
+        kode: 'PAI-26',
+        skorMaks: 4,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">UPAYA MEMBIASAKAN SALAT DAN ZIKIR</div><p>Rasulullah saw. bersabda, "Amalan yang paling dicintai Allah adalah amalan yang dikerjakan terus-menerus walaupun sedikit." (HR. Bukhari dan Muslim)</p><p class="mt-2">Pada awal semester, Alya sangat bersemangat. Ia menargetkan salat Duha delapan rakaat dan membaca zikir seribu kali setiap hari. Namun, setelah satu pekan ia merasa lelah dan berhenti sama sekali.</p>`,
+        pertanyaan: 'Upaya yang tepat agar Alya dapat membiasakan salat dan zikir secara istiqamah adalah (jawaban yang benar lebih dari satu)',
+        opsi: [
+          'Memulai dengan target yang ringan, misalnya salat Duha dua rakaat dan zikir setelah salat fardu, lalu menjaganya setiap hari',
+          'Menunggu sampai semangatnya benar-benar kembali, baru melanjutkan ibadah',
+          'Membuat jadwal dan pengingat harian serta mengajak teman untuk saling mengingatkan',
+          'Beribadah sebanyak-banyaknya hanya pada bulan Ramadan sebagai pengganti hari-hari biasa'
+        ],
+        kunci: [0, 2],
+        pembahasan: 'Jawaban: A, C. Sesuai hadis, amalan yang dicintai Allah adalah yang konsisten meskipun sedikit, sehingga memulai dari target ringan lalu dijaga setiap hari adalah langkah tepat (A). Jadwal, pengingat, dan teman yang saling mengingatkan membantu menjaga keistiqamahan (C). Opsi B membuat ibadah bergantung pada suasana hati, dan opsi D bertentangan dengan prinsip istiqamah.',
+        pedomanPenskoran: 'Memilih tepat dua jawaban benar (A, C) = skor 4; Memilih hanya satu jawaban benar tanpa jawaban salah = skor 2; Memilih jawaban salah (meskipun disertai jawaban benar), memilih lebih dari dua jawaban, atau kosong = skor 0. Skor maksimal soal nomor ini: 4.'
+      },
+      {
+        no: 27,
+        bentuk: 'Pilihan Ganda Kompleks - MCMA',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: 'Memuliakan Allah Swt. dengan Sujud kepada-Nya — Menganalisis kondisi dan tata cara pelaksanaan sujud syukur sesuai tuntunan Islam.',
+        indikator: 'Disajikan hadis tentang sujud syukur dan beberapa peristiwa, siswa dapat menganalisis peristiwa yang sesuai dengan tuntunan sujud syukur.',
+        kode: 'PAI-27',
+        skorMaks: 4,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">KONDISI DAN TATA CARA PELAKSANAAN SUJUD SYUKUR SESUAI TUNTUNAN ISLAM.</div><p>Abu Bakrah r.a. meriwayatkan, "Bahwasanya Nabi saw. apabila datang kepadanya sesuatu yang menggembirakan atau diberi kabar gembira, beliau langsung tersungkur sujud sebagai tanda syukur kepada Allah." (HR. Abu Dawud dan Tirmidzi)</p><p class="mt-2">Berikut beberapa peristiwa yang dialami siswa kelas VII.</p>`,
+        pertanyaan: 'Peristiwa yang sesuai dengan tuntunan sujud syukur adalah (jawaban yang benar lebih dari satu)',
+        opsi: [
+          'Nadia mendengar imam membaca ayat sajdah, lalu ia melakukan sujud syukur',
+          'Fikri selamat dari kecelakaan lalu lintas, kemudian ia bersujud satu kali sebagai ungkapan syukur kepada Allah',
+          'Bayu ragu tentang jumlah rakaat salatnya, lalu ia sujud syukur dua kali sebelum salam',
+          'Zahra diumumkan sebagai juara 1 lomba MTQ, lalu ia bersujud di luar salat sebagai tanda syukur kepada Allah'
+        ],
+        kunci: [1, 3],
+        pembahasan: 'Jawaban: B, D. Sujud syukur disunahkan ketika memperoleh nikmat atau terhindar dari bahaya, dilakukan di luar salat dengan satu kali sujud. Peristiwa Fikri (terhindar dari musibah) dan Zahra (memperoleh nikmat) sesuai tuntunan (B dan D). Peristiwa Nadia seharusnya sujud tilawah (A), sedangkan Bayu seharusnya sujud sahwi (C).',
+        pedomanPenskoran: 'Memilih tepat dua jawaban benar (B, D) = skor 4; Memilih hanya satu jawaban benar tanpa jawaban salah = skor 2; Memilih jawaban salah (meskipun disertai jawaban benar), memilih lebih dari dua jawaban, atau kosong = skor 0. Skor maksimal soal nomor ini: 4.'
+      },
+      {
+        no: 28,
+        bentuk: 'Pilihan Ganda Kompleks - MCMA',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: 'Memuliakan Allah Swt. dengan Sujud kepada-Nya — Menganalisis hikmah yang terkandung dalam sujud syukur, sahwi, dan tilawah.',
+        indikator: 'Disajikan hadis tentang sujud sahwi dan refleksi siswa, siswa dapat menganalisis hikmah yang tepat dari sujud syukur, sahwi, dan tilawah.',
+        kode: 'PAI-28',
+        skorMaks: 4,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">HIKMAH YANG TERKANDUNG DALAM SUJUD SYUKUR, SAHWI, DAN TILAWAH</div><p>Rasulullah saw. bersabda, "Apabila salah seorang di antara kalian ragu dalam salatnya dan tidak tahu sudah berapa rakaat, tiga atau empat, hendaklah ia membuang keraguan dan berpegang pada yang ia yakini, kemudian sujud dua kali sebelum salam." (HR. Muslim)</p><p class="mt-2">Setelah mempelajari hadis tersebut, siswa kelas VII diminta merenungkan mengapa Islam mensyariatkan sujud sahwi, sujud syukur, dan sujud tilawah.</p>`,
+        pertanyaan: 'Pernyataan tentang hikmah sujud yang tepat adalah (jawaban yang benar lebih dari satu)',
+        opsi: [
+          'Sujud sahwi mengajarkan bahwa manusia adalah tempat lupa sehingga harus berhati-hati dan berusaha menyempurnakan ibadahnya',
+          'Sujud tilawah menumbuhkan rasa tunduk dan patuh kepada Allah ketika membaca atau mendengar ayat-ayat-Nya',
+          'Sujud syukur dilakukan agar nikmat yang diterima dapat dipamerkan kepada orang lain',
+          'Adanya sujud sahwi membuat seseorang tidak perlu khusyuk karena kesalahan dalam salat selalu dapat ditutup'
+        ],
+        kunci: [0, 1],
+        pembahasan: 'Jawaban: A, B. Sujud sahwi menyadarkan bahwa manusia tidak luput dari lupa, sehingga melatih kehati-hatian dan menyempurnakan ibadah (A). Sujud tilawah menumbuhkan ketundukan ketika membaca atau mendengar ayat Allah (B). Opsi C keliru karena sujud syukur justru menumbuhkan kerendahan hati, bukan pamer. Opsi D keliru karena sujud sahwi bukan alasan untuk meremehkan kekhusyukan.',
+        pedomanPenskoran: 'Memilih tepat dua jawaban benar (A, B) = skor 4; Memilih hanya satu jawaban benar tanpa jawaban salah = skor 2; Memilih jawaban salah (meskipun disertai jawaban benar), memilih lebih dari dua jawaban, atau kosong = skor 0. Skor maksimal soal nomor ini: 4.'
+      },
+      {
+        no: 29,
+        bentuk: 'Pilihan Ganda Kompleks - MCMA',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: 'Sejarah dan Peradaban Bani Umayyah di Damaskus — Menganalisis perubahan sistem pemerintahan pada awal berdirinya Bani Umayyah.',
+        indikator: 'Disajikan teks sejarah peralihan kekuasaan ke Bani Umayyah, siswa dapat menganalisis perubahan sistem pemerintahan dan sikap tokoh yang terlibat.',
+        kode: 'PAI-29',
+        skorMaks: 4,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">PERUBAHAN SISTEM PEMERINTAHAN PADA AWAL BERDIRINYA BANI UMAYYAH.</div><p>Pada masa Khulafaur Rasyidin, khalifah dipilih melalui musyawarah atau baiat umat. Setelah Hasan bin Ali menyerahkan kekuasaan kepada Muawiyah bin Abu Sufyan pada tahun 661 M, Muawiyah kemudian mengangkat putranya, Yazid, sebagai putra mahkota. Sejak itu, jabatan khalifah diwariskan secara turun-temurun di lingkungan keluarga Bani Umayyah. Daulah ini berkuasa sekitar 90 tahun (661-750 M) dengan 14 khalifah dan berakhir pada masa Marwan bin Muhammad.</p>`,
+        pertanyaan: 'Analisis yang tepat berdasarkan teks tersebut adalah ... (jawaban yang benar lebih dari satu)',
+        opsi: [
+          'Bani Umayyah berkuasa lebih dari tiga abad dengan ibu kota di Baghdad',
+          'Pengangkatan Yazid sebagai putra mahkota menandai perubahan sistem pemerintahan dari musyawarah menjadi turun-temurun (monarki)',
+          'Penyerahan kekuasaan oleh Hasan bin Ali menunjukkan sikap mengutamakan persatuan umat dan mencegah pertumpahan darah',
+          'Sistem musyawarah dalam memilih khalifah tetap dipertahankan sepenuhnya hingga akhir kekuasaan Bani Umayyah'
+        ],
+        kunci: [1, 2],
+        pembahasan: 'Jawaban: B, C. Teks menjelaskan bahwa setelah Muawiyah mengangkat Yazid, jabatan khalifah diwariskan turun-temurun sehingga sistem berubah menjadi monarki (B). Hasan bin Ali menyerahkan kekuasaan demi persatuan umat dan mencegah pertumpahan darah (C). Opsi A keliru karena Bani Umayyah berkuasa sekitar 90 tahun dengan ibu kota Damaskus, dan opsi D bertentangan dengan isi teks.',
+        pedomanPenskoran: 'Memilih tepat dua jawaban benar (B, C) = skor 4; Memilih hanya satu jawaban benar tanpa jawaban salah = skor 2; Memilih jawaban salah (meskipun disertai jawaban benar), memilih lebih dari dua jawaban, atau kosong = skor 0. Skor maksimal soal nomor ini: 4.'
+      },
+      {
+        no: 30,
+        bentuk: 'Pilihan Ganda Kompleks - MCMA',
+        mapel: 'Pendidikan Agama dan Budi Pekerti',
+        kompetensi: 'Menalar',
+        subkompetensi: 'Sejarah dan Peradaban Bani Umayyah di Damaskus — Menganalisis kemajuan peradaban Islam pada masa Bani Umayyah.',
+        indikator: 'Disajikan teks kemajuan masa Al-Walid bin Abdul Malik dan Umar bin Abdul Aziz, siswa dapat menganalisis makna kemajuan tersebut bagi peradaban Islam.',
+        kode: 'PAI-30',
+        skorMaks: 4,
+        visual: '',
+        stimulus: `<div class="text-xs font-bold uppercase tracking-wider text-[#1B4F9C] mb-2">KEMAJUAN PERADABAN ISLAM PADA MASA BANI UMAYYAH.</div><p>Pada masa Khalifah Al-Walid bin Abdul Malik (705–715 M), wilayah Islam meluas hingga Andalusia (Spanyol) melalui panglima Thariq bin Ziyad pada tahun 711 M, ke Asia Tengah melalui Qutaibah bin Muslim, dan ke Sindh (India) melalui Muhammad bin Qasim. Al-Walid juga membangun Masjid Umayyah di Damaskus, rumah sakit, panti bagi penyandang disabilitas, dan jalan raya. Beberapa tahun kemudian, Khalifah Umar bin Abdul Aziz (717-720 M) memerintahkan para ulama untuk mengumpulkan dan membukukan hadis.</p>`,
+        pertanyaan: 'Kesimpulan yang tepat berdasarkan teks tersebut adalah ... (jawaban yang benar lebih dari satu)',
+        opsi: [
+          'Pembangunan rumah sakit dan panti menunjukkan kepedulian pemerintah terhadap kesejahteraan sosial rakyat',
+          'Kemajuan Bani Umayyah hanya terbatas pada perluasan wilayah tanpa memperhatikan kesejahteraan rakyat',
+          'Pembukuan hadis secara resmi dirintis oleh Khalifah Al-Walid bin Abdul Malik',
+          'Perluasan wilayah hingga Andalusia membuka jalan bagi tersebarnya Islam dan ilmu pengetahuan ke Eropa'
+        ],
+        kunci: [0, 3],
+        pembahasan: 'Jawaban: A, D. Pembangunan rumah sakit, panti, dan fasilitas umum membuktikan perhatian pada kesejahteraan rakyat (A). Masuknya Islam ke Andalusia kelak menjadikan wilayah itu pusat ilmu yang memengaruhi kemajuan Eropa (D). Opsi B bertentangan dengan teks yang juga menyebut pembangunan sosial, dan opsi C keliru karena pembukuan hadis diperintahkan oleh Umar bin Abdul Aziz.',
+        pedomanPenskoran: 'Memilih tepat dua jawaban benar (A, D) = skor 4; Memilih hanya satu jawaban benar tanpa jawaban salah = skor 2; Memilih jawaban salah (meskipun disertai jawaban benar), memilih lebih dari dua jawaban, atau kosong = skor 0. Skor maksimal soal nomor ini: 4.'
+      }
+    ];
+
+    /* ========================================================================= */
+    /* 3. APPLICATION STATE & ENGINE LOGIC                                      */
+    /* ========================================================================= */
+    let globalDataSiswa = [];
+    let currentSiswa = null;
+    let currentNomor = 1;
+    let jawabanSiswa = {};
+    let raguSiswa = {};
+    let timerInterval = null;
+    let waktuSelesaiAbsolut = 0;
+    let jumlahPelanggaran = 0;
+    const MAKS_PELANGGARAN = Number(KONFIGURASI_UJIAN.maksPelanggaran) || 5;
+    let isOfflineSimulation = false;
+    let audioCtx = null;
+    let alarmOscillator = null;
+    let guruChartInstance = null;
+    let ortuRadarInstance = null;
+    let isGuruLoggedIn = false;
+    let isSubmittingFinal = false;
+    let lastFailedSubmitPayload = null;
+    let lastSubmittedSummary = null;
+    let autoSyncTimer = null;
+
+    const STORAGE_PREFIX = 'cbt_smpit_almadinah_pai7_v1_';
+
+    function getBankSoal() {
+      return (window.MOCK_BANK_SOAL && Array.isArray(window.MOCK_BANK_SOAL)) ? window.MOCK_BANK_SOAL : [];
+    }
+
+    function bankSoalLengkap() {
+      return getBankSoal().length === 30;
+    }
+
+    function getSisaWaktuText() {
+      if (!waktuSelesaiAbsolut) return '-';
+      const sisa = Math.max(0, Math.floor((waktuSelesaiAbsolut - Date.now()) / 1000));
+      const j = Math.floor(sisa / 3600);
+      const m = Math.floor((sisa % 3600) / 60);
+      const d = sisa % 60;
+      return `${String(j).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(d).padStart(2, '0')}`;
+    }
+
+    function hitungTerjawab() {
+      let count = 0;
+      for (let n = 1; n <= 30; n++) {
+        if (isSoalSudahDijawab(n)) count++;
+      }
+      return count;
+    }
+
+    /**
+     * Kirim progres live atau nilai akhir ke Google Sheets Webhook (jika googleScriptUrl diisi).
+     */
+    async function kirimKeGoogleSheets(payload) {
+      const url = String(KONFIGURASI_UJIAN.googleScriptUrl || '').trim();
+      if (!url || isOfflineSimulation || !navigator.onLine) {
+        return { sent: false, reason: !url ? 'no_url' : 'offline' };
+      }
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        return { sent: true };
+      } catch (err) {
+        return { sent: false, reason: err ? err.toString() : 'network_error' };
+      }
+    }
+
+    function kirimStatusLiveKeSheets(statusLabel) {
+      if (!currentSiswa) return;
+      const terjawab = hitungTerjawab();
+      const persen = `${Math.round((terjawab / 30) * 100)}%`;
+      kirimKeGoogleSheets({
+        type: 'live',
+        sessionId: currentSiswa.id,
+        nama: currentSiswa.nama,
+        kelas: currentSiswa.kelas,
+        status: statusLabel || 'Sedang Ujian',
+        terjawab: `${terjawab}/30`,
+        persenProgres: persen,
+        soalAktif: `No. ${currentNomor}`,
+        sisaWaktu: getSisaWaktuText(),
+        jumlahPelanggaran: jumlahPelanggaran
+      });
+    }
+
+    /**
+     * Menghitung skor satu butir soal sesuai Pedoman Penskoran Dokumen Soal:
+     * - PG (No. 1-10)       : benar = 3, salah/kosong = 0
+     * - Kategori (No. 11-20): setiap pernyataan benar = 1, salah/kosong = 0 (maks 3)
+     * - PGMCMA (No. 21-30)  : tepat 2 benar = 4, tepat 1 benar tanpa salah = 2,
+     *                         ada jawaban salah / >2 pilihan / kosong = 0
+     */
+    function hitungSkorSoal(soal, userJwb) {
+      const skorMaks = Number(soal.skorMaks) || (soal.bentuk === 'Pilihan Ganda Kompleks - MCMA' ? 4 : 3);
+      if (userJwb === undefined || userJwb === null) return 0;
+
+      if (soal.bentuk === 'Pilihan Ganda') {
+        return (userJwb === soal.kunci) ? skorMaks : 0;
+      }
+
+      if (soal.bentuk === 'Pilihan Ganda Kompleks - Kategori') {
+        if (typeof userJwb !== 'object' || Array.isArray(userJwb)) return 0;
+        let skor = 0;
+        soal.kunci.forEach((kunciVal, idx) => {
+          if (userJwb[idx] === kunciVal) skor += 1;
+        });
+        return skor;
+      }
+
+      if (soal.bentuk === 'Pilihan Ganda Kompleks - MCMA') {
+        if (!Array.isArray(userJwb) || userJwb.length === 0) return 0;
+        const uniqueJwb = [...new Set(userJwb)];
+        if (uniqueJwb.length > soal.kunci.length) return 0;
+        const adaSalah = uniqueJwb.some(idx => !soal.kunci.includes(idx));
+        if (adaSalah) return 0;
+        if (uniqueJwb.length === soal.kunci.length) return skorMaks;
+        if (uniqueJwb.length === 1) return 2;
+        return 0;
+      }
+
+      return 0;
+    }
+
+    // Update indikator sinkronisasi UI
+    function setSyncStatus(state, text) {
+      const pill = document.getElementById('sync-pill');
+      const dot = document.getElementById('sync-pill-dot');
+      const txt = document.getElementById('sync-pill-text');
+      if (!pill || !dot || !txt) return;
+
+      if (state === 'saving') {
+        pill.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800 border border-amber-300';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500 animate-ping';
+      } else if (state === 'offline') {
+        pill.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-rose-100 text-rose-800 border border-rose-300';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-600';
+      } else {
+        pill.className = 'flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 border border-emerald-300';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-600';
+      }
+      txt.innerText = text;
+    }
+
+    // Simpan state ujian ke LocalStorage
+    function saveLocalExamState() {
+      if (!currentSiswa || !currentSiswa.id) return;
+      try {
+        const state = {
+          siswa: currentSiswa,
+          jawaban: jawabanSiswa,
+          ragu: raguSiswa,
+          waktuSelesaiAbsolut: waktuSelesaiAbsolut,
+          pelanggaran: jumlahPelanggaran,
+          currentNomor: currentNomor,
+          updatedAt: Date.now()
+        };
+        localStorage.setItem(STORAGE_PREFIX + currentSiswa.id, JSON.stringify(state));
+        if (isOfflineSimulation || !navigator.onLine) {
+          setSyncStatus('offline', 'Tersimpan Lokal (Offline)');
+        } else {
+          setSyncStatus('saved', 'Tersimpan');
+        }
+      } catch (e) {}
+    }
+
+    function loadLocalExamState(idSiswa) {
+      try {
+        const raw = localStorage.getItem(STORAGE_PREFIX + idSiswa);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function clearLocalExamState(idSiswa) {
+      try {
+        localStorage.removeItem(STORAGE_PREFIX + idSiswa);
+      } catch (e) {}
+    }
+
+    // Backend Bridge dengan Antrean, Jitter & Exponential Backoff Retry
+    function callServer(functionName, params, maxRetries = 4) {
+      return new Promise(async (resolve) => {
+        if (isOfflineSimulation) {
+          resolve({ ok: false, offline: true, pesan: 'Mode simulasi offline aktif.' });
+          return;
+        }
+
+        const executeOnce = () => new Promise((res) => {
+          if (typeof google !== 'undefined' && google.script && google.script.run) {
+            google.script.run
+              .withSuccessHandler((response) => {
+                if (typeof response === 'string') {
+                  try { res(JSON.parse(response)); } catch (e) { res({ ok: true, data: response }); }
+                } else {
+                  res(response);
+                }
+              })
+              .withFailureHandler((error) => {
+                res({ ok: false, retryable: true, pesan: error ? error.toString() : 'Server sibuk.' });
+              })[functionName](params);
+          } else {
+            res(mockLocalBackend(functionName, params));
+          }
+        });
+
+        let attempt = 0;
+        while (attempt <= maxRetries) {
+          const result = await executeOnce();
+          if (result && result.ok !== false) {
+            resolve(result);
+            return;
+          }
+          if (result && result.retryable === false) {
+            resolve(result);
+            return;
+          }
+          attempt++;
+          if (attempt <= maxRetries) {
+            const backoff = Math.min(3000, 350 * Math.pow(1.8, attempt)) + Math.floor(Math.random() * 450);
+            await new Promise(r => setTimeout(r, backoff));
+          } else {
+            resolve(result || { ok: false, pesan: 'Server sibuk setelah beberapa percobaan.' });
+          }
+        }
+      });
+    }
+
+    function mockLocalBackend(fn, params) {
+      if (fn === 'getInitData') {
+        return {
+          ok: true,
+          siswa: [
+            { id: 'S101', kelas: 'VII Alexandria', nama: 'Aditya Pratama', status: 'Selesai', pelanggaran: 0, skor: 86.7, skorTekstual: 100, skorEvaluasi: 88.9, skorInferensial: 82.4, benar: 26, salah: 4 },
+            { id: 'S102', kelas: 'VII Alexandria', nama: 'Bella Safitri', status: 'Selesai', pelanggaran: 1, skor: 93.3, skorTekstual: 100, skorEvaluasi: 100, skorInferensial: 88.2, benar: 28, salah: 2 },
+            { id: 'S103', kelas: 'VII Granada', nama: 'Cahyo Wibowo', status: 'Active', pelanggaran: 0, skor: null },
+            { id: 'S104', kelas: 'VII Granada', nama: 'Dewi Lestari', status: 'Selesai', pelanggaran: 0, skor: 76.7, skorTekstual: 75, skorEvaluasi: 77.8, skorInferensial: 76.5, benar: 23, salah: 7 },
+            { id: 'S105', kelas: 'VII Istanbul', nama: 'Eko Prasetyo', status: 'Offline', pelanggaran: 2, skor: null },
+            { id: 'S106', kelas: 'VII Istanbul', nama: 'Fajar Nugraha', status: 'Selesai', pelanggaran: 0, skor: 63.3, skorTekstual: 50, skorEvaluasi: 66.7, skorInferensial: 64.7, benar: 19, salah: 11 },
+            { id: 'S107', kelas: 'VII Jeddah', nama: 'Gita Maharani', status: 'Selesai', pelanggaran: 0, skor: 90, skorTekstual: 95, skorEvaluasi: 90, skorInferensial: 88, benar: 27, salah: 3 },
+            { id: 'S108', kelas: 'VII Jeddah', nama: 'Hafiz Ramadhan', status: 'Offline', pelanggaran: 0, skor: null }
+          ]
+        };
+      }
+      if (fn === 'getGuruData') return { ok: true, data: globalDataSiswa };
+      if (fn === 'loginSiswa') {
+        const expectedToken = String(KONFIGURASI_UJIAN.tokenUjian || '').trim().toUpperCase();
+        const inputToken = String((params && params.passSoal) || '').trim().toUpperCase();
+        if (expectedToken && inputToken !== expectedToken) {
+          return { ok: false, retryable: false, pesan: 'Token soal salah. Silakan periksa kembali token dari pengawas.' };
+        }
+        return { ok: true, data: { id: params.id || 'S101', kelas: params.kelas || 'VII Alexandria', nama: params.nama || 'Peserta Ujian' } };
+      }
+      if (fn === 'loginGuru') {
+        const valid = (params && String(params.passGuru || '') === String(KONFIGURASI_UJIAN.passwordGuru || 'guru123'));
+        return { ok: valid, retryable: false };
+      }
+      if (fn === 'simpanJawaban') {
+        let found = globalDataSiswa.find(s => s.id === params.idSiswa);
+        if (!found && params.idSiswa) {
+          found = {
+            id: params.idSiswa,
+            kelas: params.kelasSiswa || '-',
+            nama: params.namaSiswa || 'Peserta Ujian',
+            status: 'Active',
+            pelanggaran: 0,
+            skor: null
+          };
+          globalDataSiswa.push(found);
+        }
+        if (found) {
+          found.status = params.isSubmit ? 'Selesai' : 'Active';
+          if (params.isSubmit) {
+            found.skor = params.skor;
+            found.skorTekstual = params.skorTekstual;
+            found.skorEvaluasi = params.skorEvaluasi;
+            found.skorInferensial = params.skorInferensial;
+            found.benar = params.benar;
+            found.salah = params.salah;
+          }
+          found.pelanggaran = params.pelanggaran;
+        }
+        return { ok: true };
+      }
+      if (fn === 'resetLoginSiswa') {
+        const found = globalDataSiswa.find(s => s.id === params.id);
+        if (found) {
+          found.status = 'Offline';
+          found.pelanggaran = 0;
+        }
+        return { ok: true };
+      }
+      return { ok: true };
+    }
+
+    // Audio Buzzer Web Audio API
+    function unlockAudioContext() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      } catch (e) {}
+    }
+
+    function playBuzzerAlarm() {
+      try {
+        unlockAudioContext();
+        if (alarmOscillator) return;
+        alarmOscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        alarmOscillator.type = 'sawtooth';
+        alarmOscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+        alarmOscillator.frequency.linearRampToValueAtTime(1200, audioCtx.currentTime + 0.3);
+        alarmOscillator.frequency.linearRampToValueAtTime(800, audioCtx.currentTime + 0.6);
+        gainNode.gain.setValueAtTime(0.25, audioCtx.currentTime);
+        alarmOscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        alarmOscillator.start();
+      } catch (e) {}
+    }
+
+    function stopBuzzerAlarm() {
+      if (alarmOscillator) {
+        try {
+          alarmOscillator.stop();
+          alarmOscillator.disconnect();
+        } catch (e) {}
+        alarmOscillator = null;
+      }
+    }
+
+    function showNotifikasi(judul, pesan) {
+      document.getElementById('notif-judul').innerText = judul;
+      document.getElementById('notif-pesan').innerText = pesan;
+      document.getElementById('modal-notifikasi-umum').classList.remove('hidden');
+    }
+
+    function tutupNotifikasiModal() {
+      document.getElementById('modal-notifikasi-umum').classList.add('hidden');
+    }
+
+    function showConfirmModal(judul, pesan, onOk) {
+      const modal = document.getElementById('modal-konfirmasi-umum');
+      document.getElementById('confirm-modal-judul').innerText = judul;
+      document.getElementById('confirm-modal-pesan').innerText = pesan;
+      const btnOk = document.getElementById('btn-confirm-ok');
+      const btnCancel = document.getElementById('btn-confirm-cancel');
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        btnOk.onclick = null;
+        btnCancel.onclick = null;
+      };
+      btnOk.onclick = () => { cleanup(); if (onOk) onOk(); };
+      btnCancel.onclick = () => { cleanup(); };
+      modal.classList.remove('hidden');
+    }
+
+    // Init & Database Fetching
+    async function initDatabase() {
+      updateConnectionBadge();
+      const durasiEl = document.getElementById('info-durasi-login');
+      if (durasiEl) durasiEl.innerText = `${KONFIGURASI_UJIAN.durasiMenit || 75} Menit`;
+      const maksPelEl = document.getElementById('modal-pelanggaran-maks');
+      if (maksPelEl) maksPelEl.innerText = MAKS_PELANGGARAN;
+
+      const resp = await callServer('getInitData');
+      if (resp && resp.ok && resp.siswa && resp.siswa.length > 0) {
+        if (isConnectedToGAS() || globalDataSiswa.length === 0) {
+          globalDataSiswa = resp.siswa;
+        }
+      }
+
+      const selKelas = document.getElementById('login-kelas');
+      const prevKelas = selKelas.value;
+      selKelas.innerHTML = '<option value="">-- Pilih Kelas --</option>';
+      const kelasDariDb = globalDataSiswa.map(s => s.kelas).filter(Boolean);
+      const daftarKelas = [...new Set([...DAFTAR_KELAS_RESMI, ...kelasDariDb])];
+      daftarKelas.forEach(k => {
+        const opt = document.createElement('option');
+        opt.value = k;
+        opt.textContent = k;
+        selKelas.appendChild(opt);
+      });
+
+      if (prevKelas && daftarKelas.includes(prevKelas)) {
+        selKelas.value = prevKelas;
+      }
+    }
+
+    function isConnectedToGAS() {
+      return (typeof google !== 'undefined' && google.script && google.script.run);
+    }
+
+    function updateConnectionBadge() {
+      const ind = document.getElementById('global-conn-indicator');
+      const txt = document.getElementById('global-conn-text');
+      if (!ind || !txt) return;
+
+      if (isOfflineSimulation || !navigator.onLine) {
+        ind.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+        txt.innerText = 'Offline';
+      } else {
+        ind.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse';
+        txt.innerText = 'Online (Tersambung)';
+      }
+    }
+
+    // Buat ID peserta deterministik dari kelas & nama agar auto-save tetap pulih saat halaman dimuat ulang
+    function generateStudentId(kelas, nama) {
+      const raw = `${String(kelas || '').trim().toLowerCase()}|${String(nama || '').trim().toLowerCase()}`;
+      let hash = 5381;
+      for (let i = 0; i < raw.length; i++) {
+        hash = ((hash << 5) + hash) + raw.charCodeAt(i);
+        hash = hash & 0x7fffffff;
+      }
+      const kodeKelas = String(kelas || 'VII').replace(/^VII\s*/i, '').replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 3) || 'VII';
+      const num = String(hash % 10000).padStart(4, '0');
+      return `${kodeKelas}-${num}`;
+    }
+
+    function resetTombolLogin() {
+      const btnSub = document.getElementById('btn-login-submit');
+      if (!btnSub) return;
+      btnSub.disabled = false;
+      btnSub.innerHTML = `<span class="flex-1 text-center pl-4">Mulai Ujian Sekarang</span><span class="w-9 h-9 rounded-full bg-white text-[#17825F] flex items-center justify-center shadow-sm shrink-0"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></span>`;
+    }
+
+    // Login Handler
+    async function handleLoginSiswa(e) {
+      if (e) e.preventDefault();
+      unlockAudioContext();
+
+      const kelas = document.getElementById('login-kelas').value.trim();
+      const namaSiswa = document.getElementById('login-siswa-nama').value.trim();
+      const passSoal = document.getElementById('login-pass-soal').value.trim().toUpperCase();
+      const errBox = document.getElementById('login-error-msg');
+      const btnSub = document.getElementById('btn-login-submit');
+
+      errBox.classList.add('hidden');
+      if (!bankSoalLengkap()) {
+        errBox.innerText = `Bank soal ${NAMA_TRYOUT} belum lengkap (terisi ${getBankSoal().length} dari 30 butir).`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!kelas) {
+        errBox.innerText = 'Pilih kelas terlebih dahulu.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (namaSiswa.length < 2) {
+        errBox.innerText = 'Isi nama lengkap Anda terlebih dahulu (minimal 2 karakter).';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!passSoal) {
+        errBox.innerText = 'Masukkan token soal dari pengawas terlebih dahulu.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      // Validasi token soal langsung di sisi klien sesuai KONFIGURASI_UJIAN
+      const expectedToken = String(KONFIGURASI_UJIAN.tokenUjian || '').trim().toUpperCase();
+      if (expectedToken && passSoal !== expectedToken) {
+        errBox.innerText = 'Token soal salah. Silakan periksa kembali token dari pengawas (tanpa spasi).';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      btnSub.disabled = true;
+      btnSub.innerHTML = `<span class="flex-1 text-center">Menghubungkan ke Server...</span>`;
+
+      await new Promise(r => setTimeout(r, 100 + Math.floor(Math.random() * 500)));
+
+      const existing = globalDataSiswa.find(s =>
+        String(s.kelas || '').trim().toLowerCase() === kelas.toLowerCase() &&
+        String(s.nama || '').trim().toLowerCase() === namaSiswa.toLowerCase()
+      );
+      const idSiswa = existing ? existing.id : generateStudentId(kelas, namaSiswa);
+
+      let target = {
+        id: idSiswa,
+        kelas: kelas,
+        nama: namaSiswa
+      };
+
+      try {
+        const resp = await callServer('loginSiswa', {
+          id: idSiswa,
+          nama: target.nama,
+          kelas: target.kelas,
+          passAkun: '',
+          passSoal: passSoal
+        });
+
+        if (resp && resp.ok === false) {
+          errBox.innerText = resp.pesan || 'Token soal salah. Silakan periksa kembali token dari pengawas.';
+          errBox.classList.remove('hidden');
+          resetTombolLogin();
+          return;
+        }
+
+        currentSiswa = (resp && resp.data) ? resp.data : target;
+      } catch (err) {
+        currentSiswa = target;
+      }
+
+      const savedLocal = loadLocalExamState(currentSiswa.id);
+      if (savedLocal && savedLocal.waktuSelesaiAbsolut && savedLocal.waktuSelesaiAbsolut > Date.now()) {
+        jawabanSiswa = savedLocal.jawaban || {};
+        raguSiswa = savedLocal.ragu || {};
+        waktuSelesaiAbsolut = savedLocal.waktuSelesaiAbsolut;
+        jumlahPelanggaran = savedLocal.pelanggaran || 0;
+        currentNomor = savedLocal.currentNomor || 1;
+      } else {
+        jawabanSiswa = {};
+        raguSiswa = {};
+        waktuSelesaiAbsolut = 0;
+        jumlahPelanggaran = 0;
+        currentNomor = 1;
+      }
+
+      const ref = globalDataSiswa.find(s => s.id === currentSiswa.id);
+      if (ref) {
+        ref.status = 'Active';
+        ref.nama = currentSiswa.nama;
+        ref.kelas = currentSiswa.kelas;
+      } else {
+        globalDataSiswa.push({
+          id: currentSiswa.id,
+          kelas: currentSiswa.kelas,
+          nama: currentSiswa.nama,
+          status: 'Active',
+          pelanggaran: jumlahPelanggaran,
+          skor: null
+        });
+      }
+
+      const durasiMnt = Number(KONFIGURASI_UJIAN.durasiMenit) || 75;
+      document.getElementById('exam-user-nama').innerText = currentSiswa.nama;
+      document.getElementById('exam-user-info').innerText = `Kelas ${currentSiswa.kelas} • ID: ${currentSiswa.id} • Durasi: ${durasiMnt} Menit • 30 Soal`;
+
+      document.getElementById('siswa-login-screen').classList.add('hidden');
+      document.getElementById('siswa-exam-screen').classList.remove('hidden');
+
+      renderGridNomor();
+      bukaNomorSoal(currentNomor);
+      mulaiTimer(waktuSelesaiAbsolut > Date.now() ? waktuSelesaiAbsolut : null);
+      saveLocalExamState();
+
+      // Kirim status mulai ujian ke Google Sheets "Pantauan Live"
+      kirimStatusLiveKeSheets('🔵 Mulai Ujian');
+
+      // Auto-sync periodik ke Google Sheets & Server
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+      const baseSec = Math.max(15, Number(KONFIGURASI_UJIAN.intervalPantauanDetik) || 25);
+      const syncIntervalMs = (baseSec * 1000) + Math.floor(Math.random() * 6000);
+      autoSyncTimer = setInterval(() => {
+        if (currentSiswa && !isOfflineSimulation && navigator.onLine) {
+          setSyncStatus('saving', 'Menyinkronkan...');
+          kirimStatusLiveKeSheets('🔵 Sedang Ujian');
+          callServer('simpanJawaban', {
+            idSiswa: currentSiswa.id,
+            namaSiswa: currentSiswa.nama,
+            kelasSiswa: currentSiswa.kelas,
+            isSubmit: false,
+            pelanggaran: jumlahPelanggaran,
+            jawaban: jawabanSiswa
+          }, 1).then((r) => {
+            if (r && r.ok) setSyncStatus('saved', 'Tersinkron');
+            else setSyncStatus('offline', 'Tersimpan Lokal');
+          });
+        }
+      }, syncIntervalMs);
+
+      resetTombolLogin();
+    }
+
+    function renderGridNomor() {
+      const grid = document.getElementById('grid-nomor-soal');
+      if (!grid) return;
+      grid.innerHTML = '';
+      for (let n = 1; n <= 30; n++) {
+        const b = document.createElement('div');
+        b.id = `grid-no-${n}`;
+        b.innerText = n;
+        b.className = getGridNumberClass(n);
+        b.onclick = () => bukaNomorSoal(n);
+        grid.appendChild(b);
+      }
+      updateTerjawabCount();
+    }
+
+    function isSoalSudahDijawab(n) {
+      const jwb = jawabanSiswa[n];
+      if (jwb === undefined || jwb === null) return false;
+      const bank = getBankSoal();
+      const s = bank[n - 1];
+      if (!s) return false;
+      if (s.bentuk === 'Pilihan Ganda') return jwb !== null && jwb !== '';
+      if (s.bentuk === 'Pilihan Ganda Kompleks - MCMA') return Array.isArray(jwb) && jwb.length > 0;
+      if (s.bentuk === 'Pilihan Ganda Kompleks - Kategori') return typeof jwb === 'object' && Object.keys(jwb).length === s.pernyataan.length;
+      return false;
+    }
+
+    function getGridNumberClass(n) {
+      let cls = 'num-box';
+      if (n === currentNomor) cls += ' active';
+      if (raguSiswa[n]) {
+        cls += ' doubtful';
+      } else if (isSoalSudahDijawab(n)) {
+        cls += ' answered';
+      }
+      return cls;
+    }
+
+    function updateGridSingle(n) {
+      const el = document.getElementById(`grid-no-${n}`);
+      if (el) el.className = getGridNumberClass(n);
+      updateTerjawabCount();
+    }
+
+    function updateTerjawabCount() {
+      const count = hitungTerjawab();
+      const el = document.getElementById('stat-terjawab-count');
+      if (el) el.innerText = count;
+      const bar = document.getElementById('exam-progress-bar');
+      if (bar) bar.style.width = `${Math.round((count / 30) * 100)}%`;
+    }
+
+    // Question Renderer
+    function bukaNomorSoal(n) {
+      if (!n || n < 1) n = 1;
+      if (n > 30) n = 30;
+
+      const prev = currentNomor;
+      currentNomor = n;
+      updateGridSingle(prev);
+      updateGridSingle(currentNomor);
+
+      const bank = getBankSoal();
+      const soal = bank[n - 1];
+
+      if (!soal) {
+        document.getElementById('soal-konten').innerHTML = `<p class="text-rose-600 font-bold p-4">Memuat data soal nomor ${n}...</p>`;
+        return;
+      }
+
+      document.getElementById('soal-nomor-badge').innerText = `Soal No. ${n} dari 30`;
+      document.getElementById('soal-bentuk-badge').innerText = soal.bentuk;
+
+      const bobotBadge = document.getElementById('soal-bobot-badge');
+      if (bobotBadge) {
+        const maks = soal.skorMaks || (soal.bentuk === 'Pilihan Ganda Kompleks - MCMA' ? 4 : 3);
+        if (soal.bentuk === 'Pilihan Ganda Kompleks - Kategori') {
+          bobotBadge.innerText = `Bobot Maks: ${maks} Poin (1/pernyataan)`;
+        } else if (soal.bentuk === 'Pilihan Ganda Kompleks - MCMA') {
+          bobotBadge.innerText = `Bobot Maks: ${maks} Poin (2 benar=4, 1 benar=2)`;
+        } else {
+          bobotBadge.innerText = `Bobot Maks: ${maks} Poin`;
+        }
+      }
+
+      document.getElementById('soal-hierarki-box').innerHTML = `
+        <div class="font-bold text-[#147454] flex items-center gap-1.5 mb-1">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Hierarki Kisi-kisi Soal:
+        </div>
+        <div><strong>Kompetensi:</strong> ${soal.kompetensi}</div>
+        <div><strong>Subkompetensi:</strong> ${soal.subkompetensi}</div>
+        <div><strong>Indikator:</strong> ${soal.indikator}</div>
+        <div class="text-[10px] text-[#55746A] font-mono mt-0.5">Kode: ${soal.kode}</div>
+      `;
+
+      let html = '';
+      if (soal.visual) html += soal.visual;
+      if (soal.stimulus) html += `<div class="mb-4 text-justify leading-relaxed bg-white/85 p-4 rounded-2xl border border-[#DCEAE3] shadow-sm text-sm sm:text-base">${soal.stimulus}</div>`;
+      html += `<div class="p-4 glass-warm-banner rounded-2xl font-bold text-[#143A2E] text-sm sm:text-base">${soal.pertanyaan}</div>`;
+      document.getElementById('soal-konten').innerHTML = html;
+
+      const containerOpsi = document.getElementById('soal-opsi-container');
+      containerOpsi.innerHTML = '';
+
+      if (soal.bentuk === 'Pilihan Ganda') {
+        const hurufList = ['A', 'B', 'C', 'D'];
+        soal.opsi.forEach((opsiTeks, idx) => {
+          const isSelected = (jawabanSiswa[n] === idx);
+          const div = document.createElement('label');
+          div.className = `option-label flex items-start gap-3 p-4 ${isSelected ? 'selected' : ''}`;
+          div.innerHTML = `
+            <input type="radio" name="opsi_jawaban_${n}" value="${idx}" ${isSelected ? 'checked' : ''} onchange="pilihJawabanPG(${idx})" class="mt-1 w-4 h-4 accent-[#188662]">
+            <div class="flex-1 text-sm sm:text-base text-[#173E31]">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-extrabold mr-2 ${isSelected ? 'bg-[#188662] text-white' : 'bg-[#E3F4EC] text-[#157555]'}">${hurufList[idx]}</span>
+              <span>${opsiTeks}</span>
+            </div>
+          `;
+          containerOpsi.appendChild(div);
+        });
+      } else if (soal.bentuk === 'Pilihan Ganda Kompleks - MCMA') {
+        const hurufList = ['A', 'B', 'C', 'D'];
+        const selectedArr = Array.isArray(jawabanSiswa[n]) ? jawabanSiswa[n] : [];
+        soal.opsi.forEach((opsiTeks, idx) => {
+          const isChecked = selectedArr.includes(idx);
+          const div = document.createElement('label');
+          div.className = `option-label flex items-start gap-3 p-4 ${isChecked ? 'selected' : ''}`;
+          div.innerHTML = `
+            <input type="checkbox" name="opsi_mcma_${n}" value="${idx}" ${isChecked ? 'checked' : ''} onchange="toggleJawabanMCMA(${idx})" class="mt-1 w-4 h-4 accent-[#188662] rounded">
+            <div class="flex-1 text-sm sm:text-base text-[#173E31]">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-extrabold mr-2 ${isChecked ? 'bg-[#188662] text-white' : 'bg-[#E3F4EC] text-[#157555]'}">${hurufList[idx]}</span>
+              <span>${opsiTeks}</span>
+            </div>
+          `;
+          containerOpsi.appendChild(div);
+        });
+      } else if (soal.bentuk === 'Pilihan Ganda Kompleks - Kategori') {
+        const userKategori = (typeof jawabanSiswa[n] === 'object' && jawabanSiswa[n] !== null) ? jawabanSiswa[n] : {};
+        const catA = soal.kategoriHeaders[1];
+        const catB = soal.kategoriHeaders[2];
+
+        let tableHtml = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm matrix-table bg-white/90">
+              <thead class="bg-[#E8F5EF] font-bold text-[#194A3A]">
+                <tr>
+                  <th>${soal.kategoriHeaders[0]}</th>
+                  <th class="text-center w-28 bg-[#D9F1E6] text-[#146E4F]">${catA}</th>
+                  <th class="text-center w-28 bg-[#FDECE7] text-[#9F362C]">${catB}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E3EFEA]">
+        `;
+
+        soal.pernyataan.forEach((stmt, sIdx) => {
+          const val = userKategori[sIdx];
+          tableHtml += `
+            <tr class="hover:bg-[#F5FBF8] transition">
+              <td class="font-medium text-[#163B2F]">${stmt}</td>
+              <td class="text-center">
+                <input type="radio" name="kat_${n}_${sIdx}" value="${catA}" ${val === catA ? 'checked' : ''} onchange="pilihKategori(${sIdx}, '${catA}')" class="w-4 h-4 accent-[#188662]">
+              </td>
+              <td class="text-center">
+                <input type="radio" name="kat_${n}_${sIdx}" value="${catB}" ${val === catB ? 'checked' : ''} onchange="pilihKategori(${sIdx}, '${catB}')" class="w-4 h-4 accent-[#188662]">
+              </td>
+            </tr>
+          `;
+        });
+
+        tableHtml += `</tbody></table></div>`;
+        containerOpsi.innerHTML = tableHtml;
+      }
+
+      document.getElementById('check-ragu').checked = !!raguSiswa[n];
+      document.getElementById('btn-soal-prev').disabled = (n === 1);
+      document.getElementById('btn-soal-next').innerText = (n === 30) ? 'Selesai →' : 'Berikutnya →';
+    }
+
+    function pilihJawabanPG(idx) {
+      jawabanSiswa[currentNomor] = idx;
+      saveLocalExamState();
+      updateGridSingle(currentNomor);
+      bukaNomorSoal(currentNomor);
+    }
+
+    function toggleJawabanMCMA(idx) {
+      if (!Array.isArray(jawabanSiswa[currentNomor])) jawabanSiswa[currentNomor] = [];
+      const list = jawabanSiswa[currentNomor];
+      const pos = list.indexOf(idx);
+      if (pos > -1) list.splice(pos, 1);
+      else list.push(idx);
+      saveLocalExamState();
+      updateGridSingle(currentNomor);
+      bukaNomorSoal(currentNomor);
+    }
+
+    function pilihKategori(stmtIdx, val) {
+      if (typeof jawabanSiswa[currentNomor] !== 'object' || jawabanSiswa[currentNomor] === null || Array.isArray(jawabanSiswa[currentNomor])) {
+        jawabanSiswa[currentNomor] = {};
+      }
+      jawabanSiswa[currentNomor][stmtIdx] = val;
+      saveLocalExamState();
+      updateGridSingle(currentNomor);
+    }
+
+    function toggleRaguCurrent() {
+      raguSiswa[currentNomor] = document.getElementById('check-ragu').checked;
+      saveLocalExamState();
+      updateGridSingle(currentNomor);
+    }
+
+    function navigasiSoal(delta) {
+      const target = currentNomor + delta;
+      if (target >= 1 && target <= 30) bukaNomorSoal(target);
+      else if (target > 30) bukaModalKonfirmasiSubmit();
+    }
+
+    function mulaiTimer(existingEndTime = null) {
+      if (timerInterval) clearInterval(timerInterval);
+      const totalDurasiDetik = (Number(KONFIGURASI_UJIAN.durasiMenit) || 75) * 60;
+      waktuSelesaiAbsolut = existingEndTime || (Date.now() + (totalDurasiDetik * 1000));
+
+      const updateTimer = () => {
+        const sisa = Math.max(0, Math.floor((waktuSelesaiAbsolut - Date.now()) / 1000));
+        const j = Math.floor(sisa / 3600);
+        const m = Math.floor((sisa % 3600) / 60);
+        const d = sisa % 60;
+        const formatted = `${String(j).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(d).padStart(2, '0')}`;
+        
+        const el = document.getElementById('exam-timer');
+        if (el) el.innerText = formatted;
+
+        if (sisa <= 0) {
+          clearInterval(timerInterval);
+          showNotifikasi('Waktu Habis', 'Waktu ujian telah selesai.');
+          prosesSubmitFinal();
+        }
+      };
+
+      updateTimer();
+      timerInterval = setInterval(updateTimer, 1000);
+    }
+
+    function bukaModalKonfirmasiSubmit() {
+      const terjawab = hitungTerjawab();
+      const ragu = Object.values(raguSiswa).filter(Boolean).length;
+      document.getElementById('modal-stat-terjawab').innerText = terjawab;
+      document.getElementById('modal-stat-ragu').innerText = ragu;
+      document.getElementById('modal-stat-kosong').innerText = 30 - terjawab;
+      document.getElementById('modal-konfirmasi-submit').classList.remove('hidden');
+    }
+
+    function tutupModalSubmit() {
+      document.getElementById('modal-konfirmasi-submit').classList.add('hidden');
+    }
+
+    async function prosesSubmitFinal() {
+      if (isSubmittingFinal) return;
+      isSubmittingFinal = true;
+
+      tutupModalSubmit();
+      if (timerInterval) clearInterval(timerInterval);
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+
+      const bank = getBankSoal();
+      const domains = getDynamicDomains();
+      let totalSkor = 0;
+      let totalSkorMaks = 0;
+      let benarPenuh = 0;
+      let parsialCount = 0;
+      let salahKosong = 0;
+      let skorPG = 0, maksPG = 0;
+      let skorKat = 0, maksKat = 0;
+      let skorMCMA = 0, maksMCMA = 0;
+
+      const domainStats = [
+        { skor: 0, maks: 0 },
+        { skor: 0, maks: 0 },
+        { skor: 0, maks: 0 }
+      ];
+
+      bank.forEach(soal => {
+        const userJwb = jawabanSiswa[soal.no];
+        const skorMaksSoal = Number(soal.skorMaks) || (soal.bentuk === 'Pilihan Ganda Kompleks - MCMA' ? 4 : 3);
+        const skorSoal = hitungSkorSoal(soal, userJwb);
+
+        totalSkor += skorSoal;
+        totalSkorMaks += skorMaksSoal;
+
+        if (soal.bentuk === 'Pilihan Ganda') {
+          skorPG += skorSoal;
+          maksPG += skorMaksSoal;
+        } else if (soal.bentuk === 'Pilihan Ganda Kompleks - Kategori') {
+          skorKat += skorSoal;
+          maksKat += skorMaksSoal;
+        } else if (soal.bentuk === 'Pilihan Ganda Kompleks - MCMA') {
+          skorMCMA += skorSoal;
+          maksMCMA += skorMaksSoal;
+        }
+
+        if (skorSoal === skorMaksSoal) {
+          benarPenuh++;
+        } else if (skorSoal > 0) {
+          parsialCount++;
+        } else {
+          salahKosong++;
+        }
+
+        const dIdx = domains.indexOf(soal.kompetensi);
+        if (dIdx >= 0 && dIdx < 3) {
+          domainStats[dIdx].maks += skorMaksSoal;
+          domainStats[dIdx].skor += skorSoal;
+        }
+      });
+
+      const skorTotal = totalSkorMaks > 0 ? Number(((totalSkor / totalSkorMaks) * 100).toFixed(1)) : 0;
+      const skorTekstual = domainStats[0].maks > 0 ? Number(((domainStats[0].skor / domainStats[0].maks) * 100).toFixed(1)) : 0;
+      const skorEvaluasi = domainStats[1].maks > 0 ? Number(((domainStats[1].skor / domainStats[1].maks) * 100).toFixed(1)) : 0;
+      const skorInferensial = domainStats[2].maks > 0 ? Number(((domainStats[2].skor / domainStats[2].maks) * 100).toFixed(1)) : 0;
+      const terjawab = hitungTerjawab();
+
+      const payload = {
+        type: 'final',
+        sessionId: currentSiswa ? currentSiswa.id : 'S101',
+        idSiswa: currentSiswa ? currentSiswa.id : 'S101',
+        nama: currentSiswa ? currentSiswa.nama : '',
+        namaSiswa: currentSiswa ? currentSiswa.nama : '',
+        kelas: currentSiswa ? currentSiswa.kelas : '',
+        kelasSiswa: currentSiswa ? currentSiswa.kelas : '',
+        status: '🟢 Selesai',
+        terjawab: `${terjawab}/30`,
+        persenProgres: `${Math.round((terjawab / 30) * 100)}%`,
+        soalAktif: 'Selesai',
+        sisaWaktu: getSisaWaktuText(),
+        isSubmit: true,
+        skor: skorTotal,
+        skorAkhir: skorTotal,
+        skorMentah: totalSkor,
+        skorMaks: totalSkorMaks,
+        skorPG: skorPG,
+        maksPG: maksPG,
+        skorKategori: skorKat,
+        maksKategori: maksKat,
+        skorMCMA: skorMCMA,
+        maksMCMA: maksMCMA,
+        skorTekstual: skorTekstual,
+        skorEvaluasi: skorEvaluasi,
+        skorInferensial: skorInferensial,
+        benar: benarPenuh,
+        parsial: parsialCount,
+        salah: salahKosong,
+        pelanggaran: jumlahPelanggaran,
+        jumlahPelanggaran: jumlahPelanggaran,
+        jawaban: jawabanSiswa
+      };
+
+      lastSubmittedSummary = {
+        nama: payload.namaSiswa,
+        kelas: payload.kelasSiswa,
+        id: payload.idSiswa,
+        skor: skorTotal,
+        skorPG, maksPG, skorKat, maksKat, skorMCMA, maksMCMA,
+        benarPenuh, parsialCount, salahKosong,
+        pelanggaran: jumlahPelanggaran,
+        waktu: new Date().toLocaleString('id-ID')
+      };
+
+      setSyncStatus('saving', 'Mengirim Jawaban...');
+      const sheetRes = await kirimKeGoogleSheets(payload);
+      const resp = await callServer('simpanJawaban', payload, 5);
+      const retryBtn = document.getElementById('btn-retry-submit');
+      const statusEl = document.getElementById('result-sheet-status');
+
+      const hasSheetUrl = !!String(KONFIGURASI_UJIAN.googleScriptUrl || '').trim();
+      const kirimSukses = (resp && resp.ok !== false) && (!hasSheetUrl || sheetRes.sent);
+
+      if (kirimSukses) {
+        lastFailedSubmitPayload = null;
+        if (retryBtn) retryBtn.classList.add('hidden');
+        if (currentSiswa && currentSiswa.id) clearLocalExamState(currentSiswa.id);
+        setSyncStatus('saved', 'Terkirim');
+        if (statusEl) {
+          statusEl.innerText = hasSheetUrl
+            ? '✓ Nilai & laporan pengawasan berhasil dikirim ke Google Sheets.'
+            : 'Seluruh 30 butir rincian jawaban tersimpan dan dianalisis.';
+        }
+      } else {
+        lastFailedSubmitPayload = payload;
+        if (retryBtn) retryBtn.classList.remove('hidden');
+        saveLocalExamState();
+        setSyncStatus('offline', 'Gagal Kirim (Tersimpan Lokal)');
+        if (statusEl) {
+          statusEl.innerText = '⚠ Koneksi terputus saat mengirim. Klik "Kirim Ulang ke Server" atau unduh bukti hasil.';
+        }
+        showNotifikasi('Koneksi Terputus Saat Mengirim', 'Jawaban dan nilai Anda aman tersimpan di perangkat ini. Pastikan koneksi internet aktif lalu klik "Kirim Ulang ke Server" pada layar hasil.');
+      }
+
+      document.getElementById('siswa-exam-screen').classList.add('hidden');
+      document.getElementById('result-siswa-info').innerText = `${currentSiswa.nama} (${currentSiswa.kelas})`;
+      document.getElementById('result-skor-display').innerText = skorTotal;
+      document.getElementById('result-benar-count').innerText = benarPenuh;
+      const parsialEl = document.getElementById('result-parsial-count');
+      if (parsialEl) parsialEl.innerText = parsialCount;
+      document.getElementById('result-salah-count').innerText = salahKosong;
+      const rincianEl = document.getElementById('result-rincian-bobot');
+      if (rincianEl) rincianEl.innerText = `PG: ${skorPG}/${maksPG} • Kategori: ${skorKat}/${maksKat} • PGMCMA: ${skorMCMA}/${maksMCMA}`;
+      document.getElementById('siswa-result-screen').classList.remove('hidden');
+
+      isSubmittingFinal = false;
+    }
+
+    function formatBuktiTeks() {
+      if (!lastSubmittedSummary) return '';
+      const s = lastSubmittedSummary;
+      return [
+        'BUKTI HASIL CBT SUMATIF SEMESTER GANJIL',
+        'SMPIT AL MADINAH TANJUNGPINANG',
+        'Mata Pelajaran : Pendidikan Agama Islam Kelas VII',
+        '----------------------------------------',
+        `Nama Siswa     : ${s.nama}`,
+        `Kelas          : ${s.kelas}`,
+        `ID Sesi        : ${s.id}`,
+        `Waktu Selesai  : ${s.waktu}`,
+        `Skor Akhir     : ${s.skor} / 100`,
+        `Rincian Bobot  : PG ${s.skorPG}/${s.maksPG} | Kategori ${s.skorKat}/${s.maksKat} | PGMCMA ${s.skorMCMA}/${s.maksMCMA}`,
+        `Status Butir   : Benar Penuh ${s.benarPenuh}, Parsial ${s.parsialCount}, Salah/Kosong ${s.salahKosong}`,
+        `Pelanggaran    : ${s.pelanggaran} kali`
+      ].join('\n');
+    }
+
+    function salinBuktiHasil() {
+      const teks = formatBuktiTeks();
+      if (!teks) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(teks).then(() => {
+          showNotifikasi('Bukti Disalin', 'Ringkasan hasil ujian berhasil disalin. Anda dapat menempelkannya ke WhatsApp guru jika diperlukan.');
+        }).catch(() => showNotifikasi('Info', 'Salin otomatis tidak didukung browser ini. Gunakan tombol Unduh Bukti (.txt).'));
+      } else {
+        showNotifikasi('Info', 'Gunakan tombol Unduh Bukti (.txt) untuk menyimpan bukti hasil ujian.');
+      }
+    }
+
+    function unduhBuktiHasil() {
+      const teks = formatBuktiTeks();
+      if (!teks) return;
+      const s = lastSubmittedSummary;
+      const blob = new Blob([teks], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      const safeNama = String(s.nama || 'Siswa').replace(/[^a-zA-Z0-9_-]/g, '_');
+      a.download = `Bukti_CBT_PAI7_${safeNama}.txt`;
+      a.click();
+    }
+
+    async function kirimUlangJawabanTertunda() {
+      if (!lastFailedSubmitPayload) return;
+      const retryBtn = document.getElementById('btn-retry-submit');
+      if (retryBtn) {
+        retryBtn.disabled = true;
+        retryBtn.innerText = 'Mengirim Ulang...';
+      }
+      const sheetRes = await kirimKeGoogleSheets(lastFailedSubmitPayload);
+      const resp = await callServer('simpanJawaban', lastFailedSubmitPayload, 5);
+      const hasSheetUrl = !!String(KONFIGURASI_UJIAN.googleScriptUrl || '').trim();
+      if ((resp && resp.ok !== false) && (!hasSheetUrl || sheetRes.sent)) {
+        if (lastFailedSubmitPayload.idSiswa) clearLocalExamState(lastFailedSubmitPayload.idSiswa);
+        lastFailedSubmitPayload = null;
+        if (retryBtn) retryBtn.classList.add('hidden');
+        setSyncStatus('saved', 'Terkirim');
+        const statusEl = document.getElementById('result-sheet-status');
+        if (statusEl) statusEl.innerText = '✓ Nilai & laporan pengawasan berhasil dikirim ke Google Sheets.';
+        showNotifikasi('Berhasil Terkirim', 'Jawaban dan skor Anda telah berhasil disinkronkan ke server.');
+      } else {
+        if (retryBtn) {
+          retryBtn.disabled = false;
+          retryBtn.innerText = 'Kirim Ulang ke Server';
+        }
+        showNotifikasi('Masih Gagal Terhubung', 'Periksa koneksi internet Anda lalu coba klik Kirim Ulang kembali.');
+      }
+    }
+
+    function logoutSiswa() {
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+      currentSiswa = null;
+      const retryBtn = document.getElementById('btn-retry-submit');
+      if (retryBtn) retryBtn.classList.add('hidden');
+      document.getElementById('siswa-result-screen').classList.add('hidden');
+      document.getElementById('siswa-login-screen').classList.remove('hidden');
+      document.getElementById('form-login-siswa').reset();
+      initDatabase();
+    }
+
+    // Anti-Curang
+    document.addEventListener('visibilitychange', () => {
+      if (!currentSiswa || document.getElementById('siswa-exam-screen').classList.contains('hidden')) return;
+      if (document.hidden) {
+        jumlahPelanggaran++;
+        saveLocalExamState();
+        kirimStatusLiveKeSheets(jumlahPelanggaran >= MAKS_PELANGGARAN ? '🔴 TERKUNCI / AUTO-SUBMIT' : '🟡 Peringatan Pindah Tab');
+      } else {
+        playBuzzerAlarm();
+        document.getElementById('modal-pelanggaran-count').innerText = jumlahPelanggaran;
+        document.getElementById('modal-peringatan-curang').classList.remove('hidden');
+        if (jumlahPelanggaran >= MAKS_PELANGGARAN) {
+          stopBuzzerAlarm();
+          document.getElementById('modal-peringatan-curang').classList.add('hidden');
+          showNotifikasi('Ujian Dikunci', 'Melebihi batas toleransi tab switch.');
+          prosesSubmitFinal();
+        }
+      }
+    });
+
+    function matikanAlarmDanLanjut() {
+      stopBuzzerAlarm();
+      document.getElementById('modal-peringatan-curang').classList.add('hidden');
+    }
+
+    // Dashboard Pengawas
+    async function handleLoginGuru() {
+      const p = document.getElementById('guru-pass-input').value;
+      const resp = await callServer('loginGuru', { passGuru: p });
+      if (resp && resp.ok) {
+        isGuruLoggedIn = true;
+        document.getElementById('guru-auth-box').classList.add('hidden');
+        document.getElementById('guru-content-box').classList.remove('hidden');
+        await refreshDataGuru();
+      } else {
+        showNotifikasi('Gagal Masuk', 'Password pengawas salah. Periksa kembali pengaturan passwordGuru pada KONFIGURASI_UJIAN.');
+      }
+    }
+
+    function logoutGuru() {
+      isGuruLoggedIn = false;
+      document.getElementById('guru-pass-input').value = '';
+      document.getElementById('guru-content-box').classList.add('hidden');
+      document.getElementById('guru-auth-box').classList.remove('hidden');
+    }
+
+    async function refreshDataGuru() {
+      if (!isGuruLoggedIn) return;
+      const resp = await callServer('getGuruData');
+      if (resp && resp.ok && resp.data) {
+        globalDataSiswa = resp.data;
+        const total = globalDataSiswa.length;
+        const aktif = globalDataSiswa.filter(s => s.status === 'Active').length;
+        const selesai = globalDataSiswa.filter(s => s.status === 'Selesai').length;
+        const totalPel = globalDataSiswa.reduce((acc, s) => acc + (Number(s.pelanggaran) || 0), 0);
+
+        document.getElementById('stat-total-siswa').innerText = total;
+        document.getElementById('stat-active-siswa').innerText = aktif;
+        document.getElementById('stat-selesai-siswa').innerText = selesai;
+        document.getElementById('stat-total-pelanggaran').innerText = totalPel;
+
+        const selList = globalDataSiswa.filter(s => s.skor !== null && s.skor !== undefined && s.skor !== '' && !isNaN(s.skor));
+        if (selList.length > 0) {
+          const sum = selList.reduce((a, b) => a + Number(b.skor), 0);
+          document.getElementById('stat-skor-avg').innerText = (sum / selList.length).toFixed(1);
+          document.getElementById('stat-skor-max').innerText = Math.max(...selList.map(s => Number(s.skor)));
+          document.getElementById('stat-skor-min').innerText = Math.min(...selList.map(s => Number(s.skor)));
+        } else {
+          document.getElementById('stat-skor-avg').innerText = '-';
+          document.getElementById('stat-skor-max').innerText = '-';
+          document.getElementById('stat-skor-min').innerText = '-';
+        }
+
+        const selKelasGuru = document.getElementById('guru-filter-kelas');
+        if (selKelasGuru) {
+          const prevVal = selKelasGuru.value;
+          selKelasGuru.innerHTML = '<option value="ALL">Semua Kelas</option>';
+          const kelasDariDb = globalDataSiswa.map(s => s.kelas).filter(Boolean);
+          const daftarKelas = [...new Set([...DAFTAR_KELAS_RESMI, ...kelasDariDb])];
+          daftarKelas.forEach(k => {
+            const opt = document.createElement('option');
+            opt.value = k;
+            opt.textContent = k;
+            selKelasGuru.appendChild(opt);
+          });
+          if (daftarKelas.includes(prevVal)) selKelasGuru.value = prevVal;
+        }
+
+        renderTabelGuru();
+        renderChartGuruIndikator();
+      }
+    }
+
+    function renderTabelGuru() {
+      const tbody = document.getElementById('guru-tbody-siswa');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const filterK = document.getElementById('guru-filter-kelas') ? document.getElementById('guru-filter-kelas').value : 'ALL';
+      const filterS = document.getElementById('guru-filter-status') ? document.getElementById('guru-filter-status').value : 'ALL';
+      const searchK = document.getElementById('guru-search-siswa') ? document.getElementById('guru-search-siswa').value.trim().toLowerCase() : '';
+
+      let list = [...globalDataSiswa];
+      if (filterK !== 'ALL') list = list.filter(s => s.kelas === filterK);
+      if (filterS === 'Active') list = list.filter(s => s.status === 'Active');
+      else if (filterS === 'Selesai') list = list.filter(s => s.status === 'Selesai');
+      else if (filterS === 'Pelanggaran') list = list.filter(s => (Number(s.pelanggaran) || 0) > 0);
+
+      if (searchK) {
+        list = list.filter(s => String(s.nama || '').toLowerCase().includes(searchK) || String(s.id || '').toLowerCase().includes(searchK));
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="text-center p-6 text-slate-400">Tidak ada data siswa yang cocok.</td></tr>`;
+        return;
+      }
+
+      list.forEach(s => {
+        const tr = document.createElement('tr');
+        const isAktif = (s.status === 'Active');
+        const isSelesai = (s.status === 'Selesai');
+        const statusBadge = isAktif
+          ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 animate-pulse">Sedang Ujian</span>'
+          : (isSelesai
+              ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700">Selesai</span>'
+              : '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-500">Offline</span>');
+
+        const skorTampil = (s.skor !== null && s.skor !== undefined && s.skor !== '') ? s.skor : '-';
+
+        tr.innerHTML = `
+          <td class="p-3 font-mono font-medium text-slate-700">${s.id}</td>
+          <td class="p-3 font-semibold text-slate-900">${s.nama}</td>
+          <td class="p-3">${s.kelas}</td>
+          <td class="p-3">${statusBadge}</td>
+          <td class="p-3 text-center ${s.pelanggaran > 0 ? 'text-rose-600 font-bold' : 'text-slate-400'}">${s.pelanggaran || 0}</td>
+          <td class="p-3 font-bold text-slate-900">${skorTampil}</td>
+          <td class="p-3 text-right">
+            <button onclick="mintaResetLoginGuru('${s.id}')" title="Buka kuncian jika koneksi terputus" class="px-2.5 py-1 bg-amber-500 hover:bg-amber-600 text-white rounded text-[11px] font-medium transition shadow-sm">Reset</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function mintaResetLoginGuru(id) {
+      showConfirmModal('Reset Login Siswa', `Buka status login untuk siswa ID: ${id}? Siswa dapat melanjutkan pengerjaan.`, async () => {
+        await callServer('resetLoginSiswa', { id: id });
+        await refreshDataGuru();
+      });
+    }
+
+    function exportToCSV() {
+      let csv = 'ID,Nama,Kelas,Status,Pelanggaran,Skor,Domain1,Domain2,Domain3,Benar,Salah\n';
+      globalDataSiswa.forEach(s => {
+        csv += `"${s.id}","${s.nama}","${s.kelas}","${s.status || ''}",${s.pelanggaran || 0},${s.skor ?? ''},${s.skorTekstual ?? ''},${s.skorEvaluasi ?? ''},${s.skorInferensial ?? ''},${s.benar || 0},${s.salah || 0}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `Rekap_Nilai_CBT_Sumatif_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    }
+
+    function switchGuruTab(tab) {
+      const bMon = document.getElementById('guru-tab-btn-monitoring');
+      const bAna = document.getElementById('guru-tab-btn-analisis');
+      const tMon = document.getElementById('guru-tab-monitoring');
+      const tAna = document.getElementById('guru-tab-analisis');
+      if (tab === 'monitoring') {
+        bMon.className = 'px-5 py-2 rounded-full bg-[#1A8B66] text-white shadow-sm transition';
+        bAna.className = 'px-5 py-2 rounded-full text-[#4C6B60] hover:text-[#103D2F] transition';
+        tMon.classList.remove('hidden');
+        tAna.classList.add('hidden');
+      } else {
+        bAna.className = 'px-5 py-2 rounded-full bg-[#1A8B66] text-white shadow-sm transition';
+        bMon.className = 'px-5 py-2 rounded-full text-[#4C6B60] hover:text-[#103D2F] transition';
+        tAna.classList.remove('hidden');
+        tMon.classList.add('hidden');
+        renderChartGuruIndikator();
+      }
+    }
+
+    function renderChartGuruIndikator() {
+      const ctx = document.getElementById('chart-guru-indikator');
+      if (!ctx) return;
+      if (guruChartInstance) guruChartInstance.destroy();
+
+      const domains = getDynamicDomains();
+      const subEl = document.getElementById('guru-analisis-subtitle');
+      if (subEl) subEl.innerText = domains.join(', ');
+
+      const siswaSelesai = globalDataSiswa.filter(s => s.skor !== null && s.skor !== undefined && s.skor !== '' && !isNaN(s.skor));
+      let avgTekstual = 75;
+      let avgEvaluasi = 78;
+      let avgInferensial = 72;
+
+      if (siswaSelesai.length > 0) {
+        avgTekstual = Math.round(siswaSelesai.reduce((a, b) => a + (Number(b.skorTekstual) || 0), 0) / siswaSelesai.length);
+        avgEvaluasi = Math.round(siswaSelesai.reduce((a, b) => a + (Number(b.skorEvaluasi) || 0), 0) / siswaSelesai.length);
+        avgInferensial = Math.round(siswaSelesai.reduce((a, b) => a + (Number(b.skorInferensial) || 0), 0) / siswaSelesai.length);
+      }
+
+      guruChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: domains,
+          datasets: [{
+            label: '% Rata-rata Capaian Siswa',
+            data: [avgTekstual, avgEvaluasi, avgInferensial],
+            backgroundColor: ['#1F9970', '#F0B655', '#5AB296'],
+            borderRadius: 12
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { min: 0, max: 100, ticks: { callback: v => v + '%' } }
+          }
+        }
+      });
+    }
+
+    // Dashboard Orang Tua
+    async function refreshDataOrtu() {
+      const resp = await callServer('getGuruData');
+      if (resp && resp.ok && resp.data) {
+        globalDataSiswa = resp.data;
+      }
+    }
+
+    function handleOrtuSearch(val) {
+      const box = document.getElementById('ortu-search-results');
+      const q = val.trim().toLowerCase();
+      if (q.length < 2) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const match = globalDataSiswa.filter(s => String(s.nama || '').toLowerCase().includes(q));
+      box.innerHTML = '';
+      if (match.length === 0) {
+        box.innerHTML = '<div class="p-3 text-xs text-slate-400 text-center">Nama siswa tidak ditemukan.</div>';
+        box.classList.remove('hidden');
+        return;
+      }
+
+      match.slice(0, 6).forEach(s => {
+        const d = document.createElement('div');
+        d.className = 'p-3 hover:bg-blue-50 cursor-pointer flex justify-between items-center text-xs transition';
+        const adaNilai = (s.skor !== null && s.skor !== undefined && s.skor !== '');
+        d.innerHTML = `
+          <div>
+            <strong class="text-slate-800 text-sm block">${s.nama}</strong>
+            <span class="text-slate-500 text-[11px]">Kelas ${s.kelas} • NIS: ${s.id}</span>
+          </div>
+          <span class="font-semibold text-xs ${adaNilai ? 'text-[#1B4F9C]' : 'text-slate-400'}">
+            ${adaNilai ? `Skor: ${s.skor} →` : 'Belum Selesai Ujian'}
+          </span>
+        `;
+        d.onclick = () => pilihSiswaOrtu(s);
+        box.appendChild(d);
+      });
+      box.classList.remove('hidden');
+    }
+
+    function getDynamicDomains() {
+      const bank = getBankSoal();
+      const unik = [...new Set(bank.map(s => s.kompetensi).filter(Boolean))];
+      if (unik.length >= 3) return unik.slice(0, 3);
+      if (unik.length === 2) return [unik[0], unik[1], 'Kompetensi 3'];
+      if (unik.length === 1) return [unik[0], 'Kompetensi 2', 'Kompetensi 3'];
+      return ['Kompetensi 1', 'Kompetensi 2', 'Kompetensi 3'];
+    }
+
+    function getDetectedMapelLabel() {
+      const bank = getBankSoal();
+      if (bank.length === 0) return '';
+      const firstKode = String(bank[0].kode || '').toUpperCase();
+      const mapelMap = {
+        'MAT': 'Matematika', 'MTK': 'Matematika',
+        'BIN': 'Bahasa Indonesia', 'IND': 'Bahasa Indonesia',
+        'BIG': 'Bahasa Inggris', 'ING': 'Bahasa Inggris',
+        'IPA': 'Ilmu Pengetahuan Alam (IPA)',
+        'IPS': 'Ilmu Pengetahuan Sosial (IPS)',
+        'PAI': 'Pendidikan Agama Islam',
+        'PKN': 'Pendidikan Pancasila', 'PPKN': 'Pendidikan Pancasila',
+        'INF': 'Informatika', 'TIK': 'Informatika',
+        'PJOK': 'PJOK', 'SBK': 'Seni Budaya', 'ARB': 'Bahasa Arab', 'TRK': 'Tahfidz / Quran'
+      };
+      const prefix = firstKode.split('-')[0];
+      if (mapelMap[prefix]) return mapelMap[prefix];
+      return bank[0].mapel || '';
+    }
+
+    function pilihSiswaOrtu(s) {
+      document.getElementById('ortu-search-results').classList.add('hidden');
+      const mapelDetected = getDetectedMapelLabel();
+      document.getElementById('ortu-nama-anak').innerText = s.nama;
+      document.getElementById('ortu-kelas-anak').innerText = `Kelas ${s.kelas} • ID: ${s.id}${mapelDetected ? ' • Mapel: ' + mapelDetected : ''}`;
+
+      const domains = getDynamicDomains();
+      domains.forEach((domName, idx) => {
+        const lbl = document.getElementById(`ortu-domain-label-${idx}`);
+        if (lbl) {
+          lbl.innerText = domName;
+          lbl.title = domName;
+        }
+      });
+
+      const chartTitle = document.getElementById('ortu-chart-title');
+      if (chartTitle) {
+        chartTitle.innerText = `Analisis Penguasaan Kompetensi${mapelDetected ? ' (' + mapelDetected + ')' : ''}`;
+      }
+
+      const adaNilai = (s.skor !== null && s.skor !== undefined && s.skor !== '' && !isNaN(s.skor));
+      const skorSiswa = adaNilai ? Number(s.skor) : null;
+
+      const temanSekelas = globalDataSiswa.filter(item => item.kelas === s.kelas && item.skor !== null && item.skor !== undefined && item.skor !== '' && !isNaN(item.skor));
+      let avgKelas = '-';
+      let avgTeks = 70, avgEval = 75, avgInf = 72;
+
+      if (temanSekelas.length > 0) {
+        const sumK = temanSekelas.reduce((acc, curr) => acc + Number(curr.skor), 0);
+        avgKelas = (sumK / temanSekelas.length).toFixed(1);
+        avgTeks = Math.round(temanSekelas.reduce((a, b) => a + (Number(b.skorTekstual) || 0), 0) / temanSekelas.length);
+        avgEval = Math.round(temanSekelas.reduce((a, b) => a + (Number(b.skorEvaluasi) || 0), 0) / temanSekelas.length);
+        avgInf = Math.round(temanSekelas.reduce((a, b) => a + (Number(b.skorInferensial) || 0), 0) / temanSekelas.length);
+      }
+
+      document.getElementById('ortu-skor-anak').innerText = (skorSiswa !== null) ? skorSiswa : 'Belum Ujian';
+      document.getElementById('ortu-label-avg-kelas').innerText = `Rata-rata Kelas ${s.kelas}`;
+      document.getElementById('ortu-skor-kelas').innerText = avgKelas;
+
+      const pBadge = document.getElementById('ortu-predikat-badge');
+      if (skorSiswa === null) {
+        pBadge.innerText = 'Belum Ada Skor';
+        pBadge.className = 'font-bold text-xs px-3 py-1 rounded-full border bg-slate-100 text-slate-600 border-slate-300';
+      } else if (skorSiswa >= 85) {
+        pBadge.innerText = 'Sangat Baik';
+        pBadge.className = 'font-bold text-xs px-3 py-1 rounded-full border bg-emerald-100 text-emerald-800 border-emerald-300';
+      } else if (skorSiswa >= 70) {
+        pBadge.innerText = 'Baik';
+        pBadge.className = 'font-bold text-xs px-3 py-1 rounded-full border bg-blue-100 text-blue-800 border-blue-300';
+      } else if (skorSiswa >= 55) {
+        pBadge.innerText = 'Cukup';
+        pBadge.className = 'font-bold text-xs px-3 py-1 rounded-full border bg-amber-100 text-amber-800 border-amber-300';
+      } else {
+        pBadge.innerText = 'Perlu Bimbingan';
+        pBadge.className = 'font-bold text-xs px-3 py-1 rounded-full border bg-rose-100 text-rose-800 border-rose-300';
+      }
+
+      const teksVal = (s.skorTekstual !== null && s.skorTekstual !== undefined && s.skorTekstual !== '') ? Number(s.skorTekstual) : 0;
+      const evalVal = (s.skorEvaluasi !== null && s.skorEvaluasi !== undefined && s.skorEvaluasi !== '') ? Number(s.skorEvaluasi) : 0;
+      const infVal = (s.skorInferensial !== null && s.skorInferensial !== undefined && s.skorInferensial !== '') ? Number(s.skorInferensial) : 0;
+
+      document.getElementById('ortu-skor-tekstual').innerText = (skorSiswa !== null) ? `${teksVal}%` : '-';
+      document.getElementById('ortu-skor-evaluasi').innerText = (skorSiswa !== null) ? `${evalVal}%` : '-';
+      document.getElementById('ortu-skor-inferensial').innerText = (skorSiswa !== null) ? `${infVal}%` : '-';
+
+      document.getElementById('ortu-report-card').classList.remove('hidden');
+      renderOrtuRadarChart([teksVal, evalVal, infVal], [avgTeks, avgEval, avgInf]);
+    }
+
+    function cetakSoalPembahasan() {
+      const bank = getBankSoal();
+      if (bank.length === 0) {
+        showNotifikasi('Informasi', 'Data bank soal saat ini masih kosong, tidak ada yang dapat dicetak.');
+        return;
+      }
+
+      let printHtml = '<div style="max-width: 800px; margin: 0 auto; font-family: serif; line-height: 1.6;">';
+      printHtml += '<h2 style="text-align:center; font-size: 24px; margin-bottom: 5px;">Laporan Soal dan Pembahasan</h2>';
+      printHtml += '<h3 style="text-align:center; font-size: 18px; margin-top: 0; color: #555;">CBT Sumatif Semester Ganjil SMPIT Al Madinah (PAI Kelas VII)</h3><hr style="margin-bottom: 30px;"/>';
+
+      bank.forEach(soal => {
+        printHtml += `<div style="margin-bottom: 30px; border-bottom: 1px dashed #ccc; padding-bottom: 20px;">`;
+        printHtml += `<div style="font-weight:bold; font-size:16px; margin-bottom: 10px;">Soal No. ${soal.no} <span style="font-size:12px; color:#666; font-weight:normal;">(${soal.bentuk} • Domain: ${soal.kompetensi} • Bobot Maks: ${soal.skorMaks || 3})</span></div>`;
+        
+        if (soal.visual) printHtml += `<div style="margin-bottom:15px;">${soal.visual}</div>`;
+        if (soal.stimulus) printHtml += `<div style="margin-bottom:15px; text-align:justify;">${soal.stimulus}</div>`;
+        printHtml += `<div style="margin-bottom:15px; font-weight:bold;">${soal.pertanyaan}</div>`;
+
+        printHtml += `<div style="margin-bottom:15px; padding-left: 15px;">`;
+        if (soal.bentuk === 'Pilihan Ganda' || soal.bentuk === 'Pilihan Ganda Kompleks - MCMA') {
+          const letters = ['A', 'B', 'C', 'D', 'E'];
+          soal.opsi.forEach((o, i) => {
+            printHtml += `<div style="margin-bottom:4px;">${letters[i] || '-'}. ${o}</div>`;
+          });
+        } else if (soal.bentuk === 'Pilihan Ganda Kompleks - Kategori') {
+          printHtml += `<table style="width:100%; border-collapse: collapse; margin-top:10px;" border="1">`;
+          printHtml += `<thead><tr style="background-color:#f8f9fa;"><th style="padding:5px;">${soal.kategoriHeaders[0]}</th><th style="padding:5px;">${soal.kategoriHeaders[1]}</th><th style="padding:5px;">${soal.kategoriHeaders[2]}</th></tr></thead><tbody>`;
+          soal.pernyataan.forEach(p => {
+            printHtml += `<tr><td style="padding:5px;">${p}</td><td style="padding:5px;"></td><td style="padding:5px;"></td></tr>`;
+          });
+          printHtml += `</tbody></table>`;
+        }
+        printHtml += `</div>`;
+
+        let kunciText = '-';
+        if (soal.bentuk === 'Pilihan Ganda') {
+          const letters = ['A','B','C','D','E'];
+          kunciText = `${letters[soal.kunci]}`;
+        } else if (soal.bentuk === 'Pilihan Ganda Kompleks - MCMA') {
+          const letters = ['A','B','C','D','E'];
+          const selected = Array.isArray(soal.kunci) ? soal.kunci.map(k => letters[k]) : [];
+          kunciText = selected.join(', ');
+        } else if (soal.bentuk === 'Pilihan Ganda Kompleks - Kategori') {
+          kunciText = Array.isArray(soal.kunci) ? soal.kunci.join(', ') : '-';
+        }
+
+        printHtml += `<div style="background:#f0fdf4; border: 1px solid #bbf7d0; padding: 15px; border-radius: 8px; margin-top: 15px;">`;
+        printHtml += `<div style="color: #166534; font-weight: bold; margin-bottom: 5px;">Kunci Jawaban: ${kunciText}</div>`;
+        printHtml += `<div style="color: #374151; font-size: 14px; margin-top: 8px;"><strong>Pembahasan:</strong><br/> <span style="display:inline-block; margin-top:4px;">${soal.pembahasan || 'Penjelasan atau langkah penyelesaian untuk butir soal ini.'}</span></div>`;
+        if (soal.pedomanPenskoran) {
+          printHtml += `<div style="color: #1e3a8a; font-size: 13px; margin-top: 8px;"><strong>Pedoman Penskoran:</strong> ${soal.pedomanPenskoran}</div>`;
+        }
+        printHtml += `</div>`;
+        
+        printHtml += `</div>`;
+      });
+
+      printHtml += '</div>';
+
+      const printDiv = document.getElementById('print-area');
+      printDiv.innerHTML = printHtml;
+      
+      setTimeout(() => {
+        window.print();
+      }, 300);
+    }
+
+    function renderOrtuRadarChart(skorSiswaArr = [0, 0, 0], skorKelasArr = [0, 0, 0]) {
+      const ctx = document.getElementById('chart-ortu-radar');
+      if (!ctx) return;
+      if (ortuRadarInstance) ortuRadarInstance.destroy();
+
+      const domains = getDynamicDomains();
+
+      ortuRadarInstance = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: domains,
+          datasets: [
+            {
+              label: 'Capaian Siswa',
+              data: skorSiswaArr,
+              borderColor: '#188662',
+              backgroundColor: 'rgba(24, 134, 98, 0.22)',
+              borderWidth: 2.2,
+              pointBackgroundColor: '#188662'
+            },
+            {
+              label: 'Rata-rata Kelas',
+              data: skorKelasArr,
+              borderColor: '#D99B4E',
+              backgroundColor: 'rgba(235, 180, 108, 0.18)',
+              borderWidth: 1.8,
+              borderDash: [4, 4],
+              pointBackgroundColor: '#D99B4E'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: { min: 0, max: 100, ticks: { stepSize: 25, callback: v => v + '%' } }
+          }
+        }
+      });
+    }
+
+    // Navigasi Tampilan Antar Tab
+    function switchView(v) {
+      ['siswa', 'guru', 'ortu'].forEach(name => {
+        document.getElementById(`view-${name}`).classList.add('hidden');
+        const b = document.getElementById(`btn-nav-${name}`);
+        if (b) {
+          b.className = (name === v)
+            ? 'px-4 py-1.5 rounded-full font-semibold transition bg-[#1A8B66] text-white shadow-sm'
+            : 'px-4 py-1.5 rounded-full font-semibold text-[#4B685F] hover:text-[#104032] transition';
+        }
+      });
+      document.getElementById(`view-${v}`).classList.remove('hidden');
+      if (v === 'guru' && isGuruLoggedIn) refreshDataGuru();
+      if (v === 'ortu') refreshDataOrtu();
+    }
+
+    function toggleSimulasiOffline() {
+      isOfflineSimulation = !isOfflineSimulation;
+      const btn = document.getElementById('btn-toggle-offline');
+      if (isOfflineSimulation) {
+        btn.innerText = 'Pulihkan Wi-Fi';
+        btn.className = 'bg-rose-600 px-3.5 py-1.5 rounded-full text-[11px] font-bold text-white shadow-sm animate-pulse';
+      } else {
+        btn.innerText = 'Simulasi Putus Wi-Fi';
+        btn.className = 'bg-white/80 hover:bg-white px-3.5 py-1.5 rounded-full border border-[#D4E4DD] text-[11px] font-semibold text-[#31584B] shadow-sm transition';
+      }
+      updateConnectionBadge();
+    }
+
+    window.addEventListener('online', updateConnectionBadge);
+    window.addEventListener('offline', updateConnectionBadge);
+
+    function setFontSize(sz) {
+      document.documentElement.style.setProperty('--exam-font-size', sz);
+    }
+
+    // Proteksi Global Anti Copy-Paste, Klik Kanan & Shortcut Saat Ujian Berlangsung
+    function initAntiCopyProtection() {
+      const isExamActive = () => {
+        const screen = document.getElementById('siswa-exam-screen');
+        return currentSiswa && screen && !screen.classList.contains('hidden');
+      };
+
+      ['copy', 'cut', 'paste', 'selectstart', 'dragstart', 'contextmenu'].forEach(evtName => {
+        document.addEventListener(evtName, (e) => {
+          if (isExamActive()) {
+            e.preventDefault();
+            return false;
+          }
+        }, true);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (!isExamActive()) return;
+        const key = e.key.toLowerCase();
+        if ((e.ctrlKey || e.metaKey) && ['c', 'x', 'v', 'a', 'u', 's', 'p'].includes(key)) {
+          e.preventDefault();
+          return false;
+        }
+        if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(key))) {
+          e.preventDefault();
+          return false;
+        }
+      }, true);
+    }
+
+    // Inisialisasi Saat Dokumen Siap
+    window.addEventListener('DOMContentLoaded', () => {
+      initDatabase();
+      initAntiCopyProtection();
+    });
+  </script>
+</body>
+</html>
