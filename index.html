@@ -639,8 +639,8 @@
           <p class="text-xs text-[#547167] mt-1">Akses monitoring peserta ujian, reset login, dan analisis capaian 30 butir soal.</p>
         </div>
         <div class="space-y-3 pt-1">
-          <input type="password" id="guru-pass-input" placeholder="Masukkan password pengawas..." class="luxury-input w-full px-4 py-3 rounded-2xl text-sm">
-          <button onclick="handleLoginGuru()" class="btn-luxury-emerald w-full py-3 rounded-full font-bold text-sm">
+          <input type="password" id="guru-pass-input" onkeydown="if(event.key==='Enter') handleLoginGuru()" placeholder="Masukkan password pengawas..." class="luxury-input w-full px-4 py-3 rounded-2xl text-sm">
+          <button type="button" onclick="handleLoginGuru()" class="btn-luxury-emerald w-full py-3 rounded-full font-bold text-sm">
             Masuk Dashboard Pengawas
           </button>
         </div>
@@ -910,7 +910,7 @@
       maksPelanggaran: 5,           // Batas pindah tab / keluar fullscreen sebelum ujian otomatis dikumpulkan
       wajibFullscreen: true,        // Wajib mode layar penuh saat ujian agar bilah tab browser tersembunyi
       intervalPantauanDetik: 25,    // Jeda kirim update ke tab "Pantauan Live" Google Sheets (detik)
-      googleScriptUrl: 'https://script.google.com/macros/s/AKfycbyZ-ylAoIk5JvRbmQwAk-nQBz8-E6flNy-goFxZ5I_uYSuEnDE3Y9oQi-3bRBxkT_1D/exec'           // Tempel URL Aplikasi Web Google Apps Script (/exec) di sini
+      googleScriptUrl: ''           // Tempel URL Aplikasi Web Google Apps Script (/exec) di sini
     };
 
     const NAMA_TRYOUT = KONFIGURASI_UJIAN.namaTryout;
@@ -2827,6 +2827,33 @@
       if (KONFIGURASI_UJIAN.wajibFullscreen && isExamCurrentlyActive()) {
         lastViolationTs = Date.now();
         enterFullscreenMode();
+      }
+    }
+
+    // Dashboard Pengawas
+    async function handleLoginGuru() {
+      const inputEl = document.getElementById('guru-pass-input');
+      const p = inputEl ? inputEl.value.trim() : '';
+      if (!p) {
+        showNotifikasi('Password Kosong', 'Silakan masukkan password pengawas terlebih dahulu.');
+        return;
+      }
+
+      let isValid = false;
+      if (isConnectedToGAS()) {
+        const resp = await callServer('loginGuru', { passGuru: p });
+        isValid = !!(resp && resp.ok);
+      } else {
+        isValid = (p === String(KONFIGURASI_UJIAN.passwordGuru || 'guru123'));
+      }
+
+      if (isValid) {
+        isGuruLoggedIn = true;
+        document.getElementById('guru-auth-box').classList.add('hidden');
+        document.getElementById('guru-content-box').classList.remove('hidden');
+        await refreshDataGuru();
+      } else {
+        showNotifikasi('Gagal Masuk', 'Password pengawas salah. Periksa kembali password pada KONFIGURASI_UJIAN.');
       }
     }
 
